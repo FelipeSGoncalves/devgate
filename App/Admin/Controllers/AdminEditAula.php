@@ -54,9 +54,6 @@ class AdminEditAula
     {
         if (!empty($this->dataForm['EditAula'])) {
             unset($this->dataForm['EditAula']);
-
-            echo "Daniel";
-
             $editAula = new \Admin\Models\AdminEditAula();
             $editAula->update($this->dataForm);
 
