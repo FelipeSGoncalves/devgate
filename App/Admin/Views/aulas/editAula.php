@@ -31,7 +31,7 @@ if (isset($_SESSION['msg'])) {
                 $idAula = $valueForm['idAula'];
             }
             ?>
-            <input type="hidden" name="idAula" value="<?php echo $idAula ?>">
+            <input type="hidden" name="idAula" value="<?= e($idAula) ?>">
 
             <?php
             $nomeAula = "";
@@ -39,7 +39,7 @@ if (isset($_SESSION['msg'])) {
                 $nomeAula = $valueForm['nomeAula'];
             }
             ?>
-            <input type="text" name="nomeAula" id="name" value="<?php echo $nomeAula ?>" required="required">
+            <input type="text" name="nomeAula" id="name" value="<?= e($nomeAula) ?>" required="required">
 
             <?php
             $descricao = "";
@@ -47,7 +47,7 @@ if (isset($_SESSION['msg'])) {
                 $descricao = $valueForm['descricao'];
             }
             ?>
-            <input type="descricao" name="descricao" id="descricao" value="<?php echo $descricao ?>" required="required">
+            <input type="descricao" name="descricao" id="descricao" value="<?= e($descricao) ?>" required="required">
 
             <input class="submit-btn" type="submit" name="EditAula" value="Editar">
         </form>

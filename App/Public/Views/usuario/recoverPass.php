@@ -25,10 +25,10 @@ if (isset($this->data['form'])) {
                 }
                 ?>
 
-                <input type="email" name="email" placeholder="devgate@sicdev.com" maxlength="60" value="<?php echo $email ?>" />
+                <input type="email" name="email" placeholder="devgate@sicdev.com" maxlength="60" value="<?= e($email) ?>" />
                 <input class="btn" type="submit" name="Enviar" value="Enviar" />
 
-                <span><a href="<?php echo URL; ?>login/index">Acesse Aqui</a></span>
+                <span><a href="<?= URL ?>login/index">Acesse Aqui</a></span>
             </form>
         </div>
     </div>

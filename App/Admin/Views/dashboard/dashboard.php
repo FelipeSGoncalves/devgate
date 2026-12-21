@@ -7,7 +7,7 @@
                                 <p class="text-primary">hello moto</p>
                                 <span class="material-icons-outlined text-blue"></span>
                         </div>
-                        <span class="text-primary font-weight-bold"><?= $numero ?></span>
+                        <span class="text-primary font-weight-bold"><?= e($numero) ?></span>
                 </div>
 
         <?php endforeach; ?>

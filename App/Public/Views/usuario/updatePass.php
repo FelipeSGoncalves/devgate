@@ -24,7 +24,7 @@ if (isset($this->data['form'])) {
                         unset($_SESSION['msg']);
                     }
                     ?>
-                    <input type="password" name="senha" placeholder="nova senha" id="senha" value="<?php echo $senha ?>" required="required">
+                    <input type="password" name="senha" placeholder="nova senha" id="senha" value="<?= e($senha) ?>" required="required">
                     <input class="btn" type="submit" name="UpdatePass" value="Enviar">
 
                 </div>

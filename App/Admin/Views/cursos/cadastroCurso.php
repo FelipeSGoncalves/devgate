@@ -26,7 +26,7 @@ if (isset($_SESSION['msg'])) {
             }
             ?>
             <div class="inputBox" for="name">
-                <input type="text" placeholder="" name="nomeCurso" id="name" value="<?= $nomeCurso ?>" required="required">
+                <input type="text" placeholder="" name="nomeCurso" id="name" value="<?= e($nomeCurso) ?>" required="required">
                 <span> Nome do Curso</span>
                 <i></i>
             </div>
@@ -38,7 +38,7 @@ if (isset($_SESSION['msg'])) {
             }
             ?>
             <div class="inputBox" for="name">
-                <input type="text" placeholder="" name="subtituloCurso" id="sub-name" value="<?php echo $subtituloCurso ?>" required="required">
+                <input type="text" placeholder="" name="subtituloCurso" id="sub-name" value="<?= e($subtituloCurso) ?>" required="required">
                 <span> Subtitulo do Curso</span>
                 <i></i>
             </div>
@@ -53,7 +53,7 @@ if (isset($_SESSION['msg'])) {
                     $descricao = $valueForm['descricao'];
                 }
                 ?>
-               <textarea placeholder="Descrição" name="descricao" id="editor" value="<?php echo $descricao ?>" required="required" onkeyup="limitText(this, 10)"></textarea>
+               <textarea placeholder="Descrição" name="descricao" id="editor" value="<?= e($descricao) ?>" required="required" onkeyup="limitText(this, 10)"></textarea>
 
             </div>
 
@@ -69,7 +69,7 @@ if (isset($_SESSION['msg'])) {
                     $objetivos = $valueForm['objetivos'];
                 }
                 ?>
-                <textarea placeholder="Objetivos" name="objetivos" id="editor2" value="<?php echo $objetivos ?>" required="required"></textarea>
+                <textarea placeholder="Objetivos" name="objetivos" id="editor2" value="<?= e($objetivos) ?>" required="required"></textarea>
                 <br>
             </div>
 
@@ -85,7 +85,7 @@ if (isset($_SESSION['msg'])) {
                     $requisitos = $valueForm['requisitos'];
                 }
                 ?>
-                <textarea placeholder="Requisitos Básicos" name="requisitos" id="editor3" value="<?php echo $requisitos ?>" required="required"></textarea>
+                <textarea placeholder="Requisitos Básicos" name="requisitos" id="editor3" value="<?= e($requisitos) ?>" required="required"></textarea>
                 <br>
             </div>
 

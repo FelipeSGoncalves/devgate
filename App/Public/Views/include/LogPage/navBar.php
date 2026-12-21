@@ -45,10 +45,10 @@
         <div class="side-menu-content">
             <span href="#" class="close-side-menu">&times;</span>
             <div class="img-wrap">
-                <img src="<?= URLSRC ?>assets/data/usuarios/<?= $_SESSION['user_imagem'] ?>" alt="Imagem de Perfil Usuário">
+                <img src="<?= URLSRC ?>assets/data/usuarios/<?= e($_SESSION['user_imagem']) ?>" alt="Imagem de Perfil Usuário">
             </div>
-            <h3 class="user-name"><?= $_SESSION['user_nomeUsuario'] ?></h3>
-            <p class="email"><?= $_SESSION['user_email'] ?></p>
+            <h3 class="user-name"><?= e($_SESSION['user_nomeUsuario']) ?></h3>
+            <p class="email"><?= e($_SESSION['user_email']) ?></p>
             <div class="btn-options">
 
                 <?php

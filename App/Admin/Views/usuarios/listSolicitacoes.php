@@ -27,7 +27,7 @@
             }
             ?>
 
-            <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?php echo $pesquisa ?>">
+            <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?= e($pesquisa) ?>">
             <button type="submit" class="searchButton" name="pesquisar" value="pesquisar">
                 <span class="material-symbols-sharp"> search </span>
             </button>
@@ -40,17 +40,17 @@
             <div class="line solicitacao-line">
                 <div class="user">
                     <div class="profile">
-                        <img src="<?= URLSRC; ?>assets/data/usuarios/<?= $usuario['imagem'] ?>" alt="" />
+                        <img src="<?= URLSRC ?>assets/data/usuarios/<?= e($usuario['imagem']) ?>" alt="" />
                     </div>
 
                     <div class="detalhes">
-                        <h2 class="nome"><?= $usuario['nomeCompleto'] ?></h2>
-                        <h3 class="username"><?= $usuario['nomeUsuario'] ?></h3>
+                        <h2 class="nome"><?= e($usuario['nomeCompleto']) ?></h2>
+                        <h3 class="username"><?= e($usuario['nomeUsuario']) ?></h3>
                     </div>
                 </div>
 
                 <div class="email">
-                    <p><?= $usuario['email'] ?></p>
+                    <p><?= e($usuario['email']) ?></p>
                 </div>
 
                 <div class="situacao situacao-solicitacao">
@@ -58,7 +58,7 @@
                     <p><?php if ($usuario['adms_user_sits']) echo 'Aguardando upgrade' ?></p>
                 </div>
 
-                <div class="visualizar" onclick='viewSolicitacao(<?= json_encode($usuario); ?>)'>
+                <div class="visualizar" onclick='viewSolicitacao(<?= e(json_encode(array_intersect_key($usuario, array_flip(['nomeCompleto', 'nomeUsuario', 'cpf', 'telefone', 'nomeLogradouro', 'numero', 'bairro', 'cep', 'cidade', 'pais', 'email'])))) ?>)'>
                     <span class="btn">Visualizar</span>
                 </div>
             </div>
@@ -101,12 +101,12 @@
                 </div>
                 <div class="btns-curso-conf">
 
-                    <a title="Confirmar upgrade" href="<?= URLADM ?>upgrade-usuario/index/<?= $usuario['idUsuario'] ?>">
+                    <a title="Confirmar upgrade" href="<?= URLADM ?>upgrade-usuario/index/<?= e($usuario['idUsuario']) ?>">
                         <div class="undo-conf">
                             <span class="material-symbols-outlined">done</span>
                         </div>
                     </a>
-                    <a title="Negar upgrade" href="<?= URLADM ?>upgrade-usuario/recusar/<?= $usuario['idUsuario'] ?>">
+                    <a title="Negar upgrade" href="<?= URLADM ?>upgrade-usuario/recusar/<?= e($usuario['idUsuario']) ?>">
                         <div class="btn-aula-excluir">
                             <span class="material-symbols-outlined">close</span>
                         </div>

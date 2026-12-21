@@ -32,7 +32,7 @@ $numeroAula = 1;
 
   <section class="class-list">
 
-    <p id="aula-padrao" data-id="<?= $aulas[0]['idAula'] ?>"></p>
+    <p id="aula-padrao" data-id="<?= e($aulas[0]['idAula']) ?>"></p>
 
     <section class="video-playlist">
       <h3 class="title">Titulo curso</h3>
@@ -53,18 +53,18 @@ $numeroAula = 1;
 
         <?php foreach ($aulas as $aula) : ?>
 
-          <div class="video  active" id="aula-side" data-id="<?= $aula['idAula'] ?>">
-            <h3 class="title"> <?= $aula['nomeAula'] ?></h3>
+          <div class="video  active" id="aula-side" data-id="<?= e($aula['idAula']) ?>">
+            <h3 class="title"> <?= e($aula['nomeAula']) ?></h3>
 
             <?php if (in_array($aula['idAula'], $aulas_assistidas)) { ?>
 
-              <input class="checked custom-checkbox" type="checkbox" id="custom-checkbox" data-id="<?= $aula['idAula'] ?>" checked>
-              <label for="custom-checkbox" id="label_check" onclick="checkAula(<?= $aula['idAula']; ?>)"></label>
+              <input class="checked custom-checkbox" type="checkbox" id="custom-checkbox" data-id="<?= e($aula['idAula']) ?>" checked>
+              <label for="custom-checkbox" id="label_check" onclick="checkAula(<?= (int) $aula['idAula'] ?>)"></label>
 
             <?php } else { ?>
 
-              <input class="custom-checkbox" type="checkbox" id="custom-checkbox" data-id="<?= $aula['idAula'] ?>">
-              <label for="custom-checkbox" id="label_check" onclick="checkAula(<?= $aula['idAula']; ?>)"></label>
+              <input class="custom-checkbox" type="checkbox" id="custom-checkbox" data-id="<?= e($aula['idAula']) ?>">
+              <label for="custom-checkbox" id="label_check" onclick="checkAula(<?= (int) $aula['idAula'] ?>)"></label>
 
             <?php } ?>
 

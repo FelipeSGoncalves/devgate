@@ -10,11 +10,11 @@ if (!defined('D3V3G4T3')) {
     window.jQuery || document.write('<script src="js/vendor/jquery-3.3.1.min.js"><\/script>')
 </script>
 
-<script src="<?= URLSRC; ?>assets/dist/trumbowyg.min.js"></script>
-<script src="<?= URLSRC; ?>assets/dist/plugins/history/trumbowyg.history.min.js"></script>
-<script src="<?= URLSRC; ?>assets/dist/plugins/cleanpaste/trumbowyg.cleanpaste.min.js"></script>
-<script src="<?= URLSRC; ?>assets/dist/plugins/limit/trumbowyg.limit.min.js"></script>
-<script src="<?= URLSRC; ?>assets/js/text_editor.js"></script>
+<script src="<?= URLSRC ?>assets/dist/trumbowyg.min.js"></script>
+<script src="<?= URLSRC ?>assets/dist/plugins/history/trumbowyg.history.min.js"></script>
+<script src="<?= URLSRC ?>assets/dist/plugins/cleanpaste/trumbowyg.cleanpaste.min.js"></script>
+<script src="<?= URLSRC ?>assets/dist/plugins/limit/trumbowyg.limit.min.js"></script>
+<script src="<?= URLSRC ?>assets/js/text_editor.js"></script>
 
 
 </div>

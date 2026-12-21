@@ -12,6 +12,7 @@ if (!defined('D3V3G4T3')) {
     <img src="<?= URLSRC ?>\assets\img\site-imgs\error-img.png" alt="" />
     <p>Clique na mensagem para copiar</p>
     <p id="text-to-copy" class="error-msn">
+      <?php // Mensagem montada pela aplicação ($_SESSION['msg']), já é HTML confiável ?>
       <?= $this->data ?>
     </p>
     <div class="btns-wrap">

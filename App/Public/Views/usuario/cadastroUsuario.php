@@ -18,7 +18,7 @@ if (isset($this->data['form'])) {
                 $nomeUsuario = $valueForm['nomeUsuario'];
             }
             ?>
-            <input type="text" name="nomeUsuario" placeholder="Nome Usuário" maxlength="30" value="<?php echo $nomeUsuario ?>" />
+            <input type="text" name="nomeUsuario" placeholder="Nome Usuário" maxlength="30" value="<?= e($nomeUsuario) ?>" />
 
             <?php
             $nomeCompleto = "";
@@ -27,7 +27,7 @@ if (isset($this->data['form'])) {
             }
             ?>
 
-            <input type="text" name="nomeCompleto" placeholder="Nome completo" maxlength="30" value="<?php echo $nomeCompleto ?>" />
+            <input type="text" name="nomeCompleto" placeholder="Nome completo" maxlength="30" value="<?= e($nomeCompleto) ?>" />
             <?php
 
             $email = "";
@@ -35,7 +35,7 @@ if (isset($this->data['form'])) {
                 $email = $valueForm['email'];
             }
             ?>
-            <input type="email" name="email" placeholder="devgate@sicdev.com" maxlength="60" value="<?php echo $email ?>" />
+            <input type="email" name="email" placeholder="devgate@sicdev.com" maxlength="60" value="<?= e($email) ?>" />
 
             <input type="password" name="senha" placeholder="Senha" minlength="8" maxlength="30" />
 
@@ -45,7 +45,7 @@ if (isset($this->data['form'])) {
                 $dtNascimento = $valueForm['dtNascimento'];
             }
             ?>
-            <input type="date" name="dtNascimento" value=" <?php echo $dtNascimento ?>">
+            <input type="date" name="dtNascimento" value=" <?= e($dtNascimento) ?>">
 
             <?php
             if (isset($_SESSION['msg'])) {

@@ -5,9 +5,8 @@ if (isset($_SESSION['msg'])) {
     unset($_SESSION['msg']);
 }
 
-if (!empty($this->data['viewCurso'])) {
-    extract($this->data['viewCurso'][0]);
-}
+$curso = $this->data['viewCurso'][0] ?? [];
+$idCurso = $curso['idCurso'] ?? '';
 ?>
 <div class="main-criar-aula">
 
@@ -17,21 +16,21 @@ if (!empty($this->data['viewCurso'])) {
     </div>
 
     <div class="curso-shower">
-        <img src="<?= URLSRC; ?>assets/data/cursos/<?= $idCurso . '/' . $imagem; ?>" alt="imagem do curso">
+        <img src="<?= URLSRC ?>assets/data/cursos/<?= e($idCurso . '/' . ($curso['imagem'] ?? '')) ?>" alt="imagem do curso">
 
         <div class="txt-wrap">
             <p class="titulo-curso">
-                <?= $nomeCurso ?>
+                <?= e($curso['nomeCurso'] ?? '') ?>
             </p>
 
             <p class="subtitulo-curso">
-                <?= $subtituloCurso ?>
+                <?= e($curso['subtituloCurso'] ?? '') ?>
             </p>
 
             <div class="btns-aula">
 
 
-                <div class="btn-aula" title="Editar curso" onclick="editarCurso(<?= $idCurso ?>)">
+                <div class="btn-aula" title="Editar curso" onclick="editarCurso(<?= (int) $idCurso ?>)">
                     <span class="material-symbols-sharp"> edit_document </span>
                     <p>
                         Editar
@@ -60,9 +59,9 @@ if (!empty($this->data['viewCurso'])) {
                 <h2 class="titulo-form">Deseja excluir este curso?</h2>
 
                 <div class="btns-curso-conf">
-                    <form method="POST" action="<?= URLADM ?>delete-curso/index/<?= $idCurso ?>">
+                    <form method="POST" action="<?= URLADM ?>delete-curso/index/<?= e($idCurso) ?>">
                         <?= \Core\Csrf::field() ?>
-                        <input type="hidden" name="idCurso" value="<?= $idCurso ?>">
+                        <input type="hidden" name="idCurso" value="<?= e($idCurso) ?>">
                         <button type="submit" class="btn-aula-excluir" title="Excluir curso" style="border: none; font: inherit; cursor: pointer;">
                             <span class="material-symbols-sharp"> delete_forever </span>
                             <p>Sim</p>
@@ -89,7 +88,7 @@ if (!empty($this->data['viewCurso'])) {
                 <h2 class="titulo-form">Criação de Aula</h2>
 
                 <!-- Formulário de cadastro -->
-                <form method="POST" action="<?= URLADM ?>cadastro-aula/index/<?= $idCurso ?>">
+                <form method="POST" action="<?= URLADM ?>cadastro-aula/index/<?= e($idCurso) ?>">
                     <?= \Core\Csrf::field() ?>
                     <div class="inputBox" for="name">
                         <p class="txt-title">Nome da Aula</p>
@@ -103,16 +102,10 @@ if (!empty($this->data['viewCurso'])) {
                             como sobre a dinamica das mesmas
                         </p>
                         <br>
-                        <?php
-                        $descricao = "";
-                        if (isset($valueForm['descricao'])) {
-                            $descricao = $valueForm['descricao'];
-                        }
-                        ?>
                         <textarea placeholder="Descrição" name="descricao" id="editor" value="" required="required" maxlength="512"></textarea>
                         <br>
 
-                        <input type="hidden" name="idCurso" value="<?= $idCurso ?>">
+                        <input type="hidden" name="idCurso" value="<?= e($idCurso) ?>">
                     </div>
 
                     <input type="submit" class="submit-btn" name="CadastrarAula" value="Criar Aula"></input>
@@ -128,18 +121,18 @@ if (!empty($this->data['viewCurso'])) {
             <?php foreach ($this->data['listAulas'] as $aula) : ?>
 
 
-                <div class="aula" onclick="viewAula( <?= $aula['idAula'] ?>)">
+                <div class="aula" onclick="viewAula( <?= (int) $aula['idAula'] ?>)">
                     <p class="titulo-curso">
-                        <?= $aula['nomeAula']; ?>
+                        <?= e($aula['nomeAula']) ?>
                     </p>
                     <p class="subtitulo-curso">
-                        <?= $aula['descricao']; ?>
+                        <?= sanitize_html($aula['descricao']) ?>
                     </p>
 
                     <div class="btn-atv">
-                        <form method="POST" action="<?= URLADM ?>delete-aula/index/<?= $aula['idAula'] ?>" onclick="event.stopPropagation()" onsubmit="return confirm('Deseja excluir esta aula?')">
+                        <form method="POST" action="<?= URLADM ?>delete-aula/index/<?= e($aula['idAula']) ?>" onclick="event.stopPropagation()" onsubmit="return confirm('Deseja excluir esta aula?')">
                             <?= \Core\Csrf::field() ?>
-                            <input type="hidden" name="idAula" value="<?= $aula['idAula'] ?>">
+                            <input type="hidden" name="idAula" value="<?= e($aula['idAula']) ?>">
                             <button type="submit" title="Excluir aula" style="background: none; border: none; padding: 0; color: inherit; cursor: pointer;">
                                 <span class="material-symbols-sharp"> delete </span>
                             </button>

@@ -21,7 +21,7 @@
             }
             ?>
 
-            <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?php echo $pesquisa ?>">
+            <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?= e($pesquisa) ?>">
             <button type="submit" class="searchButton" name="pesquisar" value="pesquisar">
                 <span class="material-symbols-sharp"> search </span>
             </button>
@@ -33,14 +33,14 @@
             <div class="line">
                 <div class="user">
                     <div class="profile">
-                        <img src="<?= URLSRC; ?>assets/data/usuarios/<?= $usuario['imagem'] ?>" alt="" />
+                        <img src="<?= URLSRC ?>assets/data/usuarios/<?= e($usuario['imagem']) ?>" alt="" />
                     </div>
 
                     <div class="detalhes">
-                        <h2 class="nome"><?= $usuario['nomeCompleto'] ?></h2>
-                        <h3 class="username"><?= $usuario['nomeUsuario'] ?></h3>
+                        <h2 class="nome"><?= e($usuario['nomeCompleto']) ?></h2>
+                        <h3 class="username"><?= e($usuario['nomeUsuario']) ?></h3>
 
-                        <p><?= ucfirst($usuario['tipoUsuario']) ?>
+                        <p><?= e(ucfirst($usuario['tipoUsuario'])) ?>
                             <?php
                             if ($usuario['tipoUsuario'] == 'professor') {
                             ?>
@@ -61,11 +61,11 @@
                 </div>
 
                 <div class="email">
-                    <p><?= $usuario['email'] ?></p>
+                    <p><?= e($usuario['email']) ?></p>
                 </div>
 
                 <!-- <div class="tipoUsuario">
-                    <p><?= ucfirst($usuario['tipoUsuario']) ?></p>
+                    <p><?= e(ucfirst($usuario['tipoUsuario'])) ?></p>
                 </div> -->
 
                 <?php
@@ -77,7 +77,7 @@
                 ];
                 ?>
                 <div class="situacao">
-                    <span class="<?= $situations[$usuario['adms_user_sits']] ?>"></span>
+                    <span class="<?= e($situations[$usuario['adms_user_sits']]) ?>"></span>
                     <p>
                         <?php
                         if ($usuario['adms_user_sits'] == 1)
@@ -94,7 +94,7 @@
 
 
                 <div class="visualizar">
-                    <a href="<?= URLADM ?>delete-usuario/index/<?= $usuario['idUsuario'] ?>" class="btn">Deletar</a>
+                    <a href="<?= URLADM ?>delete-usuario/index/<?= e($usuario['idUsuario']) ?>" class="btn">Deletar</a>
                 </div>
             </div>
         <?php endforeach; ?>

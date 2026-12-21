@@ -9,6 +9,9 @@ define('D3V3G4T3', true);
 // Carrega o Composer
 require './vendor/autoload.php';
 
+// Funções de escape de saída usadas nas Views (e(), sanitize_html())
+require './Core/helpers.php';
+
 // Instancia a classe ConfigController, responsável por tratar a URL
 $url = new Core\ConfigController();
 

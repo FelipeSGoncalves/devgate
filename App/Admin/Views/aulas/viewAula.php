@@ -12,8 +12,8 @@ if (isset($this->data['viewAula'])) {
 
     <div class="curso-shower">
         <div class="txt-wrap">
-            <p class="titulo-curso"><?= $aulaInfo['nomeAula'] ?></p>
-            <p class="subtitulo-curso"><?= $aulaInfo['descricao'] ?>
+            <p class="titulo-curso"><?= e($aulaInfo['nomeAula']) ?></p>
+            <p class="subtitulo-curso"><?= sanitize_html($aulaInfo['descricao']) ?>
             <p>
             <div class="btns-aula">
                 <div class="btn-aula" title="Editar curso" id="edit-aula">
@@ -37,18 +37,18 @@ if (isset($this->data['viewAula'])) {
 
         <div class="aulas-wrapper">
             <?php foreach ($this->data['listAtividades'] as $atividade) : ?>
-                <div class="aula" onclick="viewAtividade(<?= $atividade['idAtividade'] ?>)">
+                <div class="aula" onclick="viewAtividade(<?= (int) $atividade['idAtividade'] ?>)">
                     <p class="titulo-curso">
-                        <?= $atividade['nomeAtividade']; ?>
+                        <?= e($atividade['nomeAtividade']) ?>
                     </p>
                     <p class="subtitulo-curso">
-                        <?= $atividade['descricao']; ?>
+                        <?= e($atividade['descricao']) ?>
                     </p>
 
                     <div class="btn-atv">
-                        <form method="POST" action="<?= URLADM ?>delete-atividade/index/<?= $atividade['idAtividade'] ?>" onclick="event.stopPropagation()" onsubmit="return confirm('Deseja excluir esta atividade?')">
+                        <form method="POST" action="<?= URLADM ?>delete-atividade/index/<?= e($atividade['idAtividade']) ?>" onclick="event.stopPropagation()" onsubmit="return confirm('Deseja excluir esta atividade?')">
                             <?= \Core\Csrf::field() ?>
-                            <input type="hidden" name="idAtividade" value="<?= $atividade['idAtividade'] ?>">
+                            <input type="hidden" name="idAtividade" value="<?= e($atividade['idAtividade']) ?>">
                             <button type="submit" title="Excluir atividade" style="background: none; border: none; padding: 0; color: inherit; cursor: pointer;">
                                 <span class="material-symbols-sharp"> delete </span>
                             </button>
@@ -75,12 +75,12 @@ if (isset($this->data['viewAula'])) {
                 <div class="cadastro-curso">
 
                     <div class="gn-form">
-                        <form method="POST" action="<?= URLADM ?>edit-aula/index/<?= $aulaInfo['idAula'] ?>">
+                        <form method="POST" action="<?= URLADM ?>edit-aula/index/<?= e($aulaInfo['idAula']) ?>">
                             <?= \Core\Csrf::field() ?>
 
                             <div class="inputBox" for="name">
                                 <p class="txt-title">Nome da Aula</p>
-                                <input type="text" placeholder="" name="nomeAula" id="name" value="<?= $aulaInfo['nomeAula'] ?>" required="required" />
+                                <input type="text" placeholder="" name="nomeAula" id="name" value="<?= e($aulaInfo['nomeAula']) ?>" required="required" />
                                 <i></i>
                             </div>
 
@@ -93,12 +93,12 @@ if (isset($this->data['viewAula'])) {
                                 <br>
 
                                 <textarea placeholder="Descrição" name="descricao" id="editor" value="" required="required" maxlength="512">
-                                        <?= $aulaInfo['descricao'] ?>
+                                        <?= e($aulaInfo['descricao']) ?>
                                 </textarea>
                                 <br>
                             </div>
 
-                            <input type="hidden" placeholder="" name="idAula" id="name" value="<?= $aulaInfo['idAula'] ?>" required="required" />
+                            <input type="hidden" placeholder="" name="idAula" id="name" value="<?= e($aulaInfo['idAula']) ?>" required="required" />
 
                             <input type="submit" class="submit-btn" name="EditAula" value="Editar Aula"></input>
                         </form>
@@ -119,7 +119,7 @@ if (isset($this->data['viewAula'])) {
                     <div class="gn-form">
 
                         <!-- Formulário de criação de atividades -->
-                        <form action="<?= URLADM ?>cadastro-atividade/index/<?= $aulaInfo['idAula'] ?>" method="POST" enctype="multipart/form-data">
+                        <form action="<?= URLADM ?>cadastro-atividade/index/<?= e($aulaInfo['idAula']) ?>" method="POST" enctype="multipart/form-data">
                             <?= \Core\Csrf::field() ?>
                             <?php
                             $nomeAtividade = "";
@@ -130,7 +130,7 @@ if (isset($this->data['viewAula'])) {
                             <div class="inputBox">
                                 <p class="txt-title">Nome da Atividade</p>
 
-                                <input type="text" placeholder="Nome da atividade" name="nomeAtividade" id="name" value="<?php echo $nomeAtividade ?>" required="required" />
+                                <input type="text" placeholder="Nome da atividade" name="nomeAtividade" id="name" value="<?= e($nomeAtividade) ?>" required="required" />
 
                                 <i></i>
                             </div>
@@ -145,7 +145,7 @@ if (isset($this->data['viewAula'])) {
                                 <p class="txt-title">Descrição</p>
                                 <p class="descricao">Descrição sobre o conteudo</p>
 
-                                <input type="descricao" placeholder="Descrição" name="descricao" id="descricao" value="<?php echo $descricao ?>" required="required" />
+                                <input type="descricao" placeholder="Descrição" name="descricao" id="descricao" value="<?= e($descricao) ?>" required="required" />
 
                                 <i></i>
                             </div>
@@ -192,13 +192,13 @@ if (isset($this->data['viewAula'])) {
                             <!-- 
                             <div class="inputBox" id="input-1" style="display: none;">
                                 <p class="descricao"></p>
-                                <input type="text" id="campo-input" name="url" class="url_atividade" value="<?php echo $url ?>" />
+                                <input type="text" id="campo-input" name="url" class="url_atividade" value="<?= e($url) ?>" />
                                 <i></i>
                             </div> 
                             -->
 
                             <div class="inputBox" id="inputBox" style="display: none;">
-                                <input type="text" id="campo-input" name="url" class="url_atividade" accept="application/pdf" value="<?php echo $url ?>" />
+                                <input type="text" id="campo-input" name="url" class="url_atividade" accept="application/pdf" value="<?= e($url) ?>" />
                                 <!-- i tag display none when is file input -->
                                 <i id="i-tag"> </i>
                                 <!-- label-file class display none when is url input -->
@@ -215,7 +215,7 @@ if (isset($this->data['viewAula'])) {
                                 $idAula = $aulaInfo['idAula'];
                             }
                             ?>
-                            <input type="hidden" name="idAula" value="<?php echo $idAula ?>" />
+                            <input type="hidden" name="idAula" value="<?= e($idAula) ?>" />
 
                             <input class="submit-btn" type="submit" name="CadastrarAtividade" value="Cadastro Atividade" />
                         </form>

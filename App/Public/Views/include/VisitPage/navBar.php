@@ -16,7 +16,7 @@
         <li><a href="#">Sobre</a></li>
         <li class="login-mobile">
             <a href="">
-                <img src="<?= URLSRC; ?>assets/img/user 1.svg" alt="Delineado de uma pessoa" />
+                <img src="<?= URLSRC ?>assets/img/user 1.svg" alt="Delineado de uma pessoa" />
                 Login
             </a>
         </li>
@@ -30,7 +30,7 @@
 
     <div class="login-btn">
         <a href="">
-            <img src="<?= URLSRC; ?>assets/img/user 1.svg" alt="Delineado de uma pessoa" />
+            <img src="<?= URLSRC ?>assets/img/user 1.svg" alt="Delineado de uma pessoa" />
         </a>
     </div>
 </nav>

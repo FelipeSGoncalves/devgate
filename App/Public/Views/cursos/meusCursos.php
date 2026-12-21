@@ -11,7 +11,7 @@
         }
         ?>
 
-        <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?php echo $pesquisa ?>">
+        <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?= e($pesquisa) ?>">
         <button type="submit" class="searchButton" name="pesquisar" value="pesquisar">
             <span class="material-symbols-sharp"> search </span>
         </button>
@@ -33,12 +33,12 @@
         <?php foreach ($this->data['meusCursos'] as $curso) : ?>
 
             <div class="curso mine" class="modal-button">
-                <img src="<?= URLSRC; ?>assets/data/cursos/<?= $curso[0]['idCurso'] . '/' . $curso[0]['imagem']; ?>" alt="imagem do curso">
+                <img src="<?= URLSRC ?>assets/data/cursos/<?= e($curso[0]['idCurso'] . '/' . $curso[0]['imagem']) ?>" alt="imagem do curso">
                 <p style="display: none;" class='sub-titulo-list'></p>
-                <h2><?= $curso[0]['nomeCurso'] ?> </h2>
-                <p class='sub-titulo-list'><?= $curso[0]['subtituloCurso'] ?> </p>
-                <div class='obj-list'> <?= $curso[0]['objetivos'] ?></div>
-                <span class='visit-btn'><a href="<?= URL ?>view-curso/index/<?= $curso[0]['idCurso'] ?>"> Continuar </a></span>
+                <h2><?= e($curso[0]['nomeCurso']) ?> </h2>
+                <p class='sub-titulo-list'><?= e($curso[0]['subtituloCurso']) ?> </p>
+                <div class='obj-list'> <?= sanitize_html($curso[0]['objetivos']) ?></div>
+                <span class='visit-btn'><a href="<?= URL ?>view-curso/index/<?= e($curso[0]['idCurso']) ?>"> Continuar </a></span>
             </div>
         <?php endforeach; ?>
 

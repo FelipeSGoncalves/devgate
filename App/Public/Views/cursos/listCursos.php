@@ -17,7 +17,7 @@ if (isset($this->data['form'])) {
         }
         ?>
 
-        <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?php echo $pesquisa ?>">
+        <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?= e($pesquisa) ?>">
         <button type="submit" class="searchButton" name="pesquisar" value="pesquisar">
             <span class="material-symbols-sharp"> search </span>
         </button>
@@ -33,13 +33,13 @@ if (isset($this->data['form'])) {
     <div class="cursos-wrapper">
 
         <?php foreach ($this->data['listCursos'] as $curso) : ?>
-            <div class="curso" class="modal-button" data-id="<?= $curso['idCurso']; ?>">
-                <img src="<?= URLSRC; ?>assets/data/cursos/<?= $curso['idCurso'] . '/' . $curso['imagem']; ?>">
+            <div class="curso" class="modal-button" data-id="<?= e($curso['idCurso']) ?>">
+                <img src="<?= URLSRC ?>assets/data/cursos/<?= e($curso['idCurso'] . '/' . $curso['imagem']) ?>">
 
                 <p style="display: none;" class='sub-titulo-list'></p>
-                <h2> <?= $curso['nomeCurso'] ?></h2>
-                <p class='sub-titulo-list'><?= $curso['subtituloCurso'] ?> </p>
-                <div class='obj-list'> <?= $curso['objetivos'] ?></div>
+                <h2> <?= e($curso['nomeCurso']) ?></h2>
+                <p class='sub-titulo-list'><?= e($curso['subtituloCurso']) ?> </p>
+                <div class='obj-list'> <?= sanitize_html($curso['objetivos']) ?></div>
                 <span class='visit-btn'><a> Visualizar </a></span>
             </div>
         <?php endforeach; ?>
@@ -51,7 +51,7 @@ if (isset($this->data['form'])) {
 
                 <span class="close-button">&times;</span>
                 <!-- Colocar a img do curso -->
-                <img src="<?= URLSRC; ?>assets/data/cursos/<?= $curso['idCurso'] . '/' . $curso['imagem']; ?>" id="img-curso">
+                <img src="<?= URLSRC ?>assets/data/cursos/<?= e($curso['idCurso'] . '/' . $curso['imagem']) ?>" id="img-curso">
 
                 <div class="modal-txt">
                     <h2 id="modal-nomeCurso"> </h2>

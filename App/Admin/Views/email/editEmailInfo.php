@@ -10,14 +10,14 @@
             <div class="line-email">
                 <div class="server-email">
                     <div class="detail-email">
-                        <h2 class="title"><?= $server['title'] ?></h2>
-                        <h3 class="name"><?= $server['name'] ?></h3>
-                        <h3 class="email"><?= $server['email'] ?></h3>
-                        <h3 class="host"><?= $server['host'] ?></h3>
-                        <h3 class="username"><?= $server['username'] ?></h3>
-                        <h3 class="password"><?= $server['password'] ?></h3>
-                        <h3 class="smtpsecure"><?= $server['smtpsecure'] ?></h3>
-                        <h3 class="port"><?= $server['port'] ?></h3>
+                        <h2 class="title"><?= e($server['title']) ?></h2>
+                        <h3 class="name"><?= e($server['name']) ?></h3>
+                        <h3 class="email"><?= e($server['email']) ?></h3>
+                        <h3 class="host"><?= e($server['host']) ?></h3>
+                        <h3 class="username"><?= e($server['username']) ?></h3>
+                        <h3 class="password"><?= e($server['password']) ?></h3>
+                        <h3 class="smtpsecure"><?= e($server['smtpsecure']) ?></h3>
+                        <h3 class="port"><?= e($server['port']) ?></h3>
                     </div>
                 </div>
 
@@ -25,7 +25,7 @@
         <?php endforeach; ?>
     </div>
 
-    <div class="line-email" data-server-id="<?= $server['idEmail'] ?>">
+    <div class="line-email" data-server-id="<?= e($server['idEmail']) ?>">
         <div id="edit-server-modal" class="modal">
             <div class="modal-content">
                 <form>

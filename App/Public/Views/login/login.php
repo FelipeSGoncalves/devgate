@@ -20,7 +20,7 @@ if (isset($this->data['form'])) {
                 $user = $valueForm['user'];
             }
             ?>
-            <input type="text" name="user" placeholder="Login" value="<?php echo $user ?>">
+            <input type="text" name="user" placeholder="Login" value="<?= e($user) ?>">
             <input type="password" name="password" placeholder="Senha">
 
             <?php
@@ -36,8 +36,8 @@ if (isset($this->data['form'])) {
 
             <input class="btn" type="submit" name="SendLogin" value="Entrar">
 
-            <span><a href="<?= URL; ?>recover-pass/index">Recuperar a Senha</a></span>
-            <span><a href="<?= URL; ?>cadastro-usuario/index">Novo? Registrar-se aqui!</a></span>
+            <span><a href="<?= URL ?>recover-pass/index">Recuperar a Senha</a></span>
+            <span><a href="<?= URL ?>cadastro-usuario/index">Novo? Registrar-se aqui!</a></span>
         </form>
     </div>
 </main>

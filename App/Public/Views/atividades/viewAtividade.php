@@ -1,38 +1,32 @@
 <?php
-
 if (isset($_SESSION['msg'])) {
     echo $_SESSION['msg'];
     unset($_SESSION['msg']);
 }
 
-echo "<h2> Detalhes da atividade " . $this->data['viewAtividade'][0]['nomeAtividade'] .  " </h2> ";
-
-if(!empty($this->data['viewAtividade'])){
-
-    $idAtividadeDelete = (int) $this->data['viewAtividade'][0]['idAtividade'];
-    echo "<form method='POST' action='" . URLADM . "delete-atividade/index/{$idAtividadeDelete}' onsubmit=\"return confirm('Deseja excluir esta atividade?')\">"
-        . \Core\Csrf::field()
-        . "<input type='hidden' name='idAtividade' value='{$idAtividadeDelete}'>"
-        . "<button type='submit'>Deletar</button>"
-        . "</form><br>";
-}
-
-echo "<hr>";
-
-if (!empty($this->data['viewAtividade'])) {
-    extract($this->data['viewAtividade'][0]);
-
-    echo "ID: $idAtividade <br>";
-    echo "Nome da aula: $nomeAtividade <br>";
-    echo "Descrição: $descricao <br>";
-    echo "Atividade: $url <br>";
-    echo "iD do curso: $idAula <br> <br>";
-}
-
-if ($tipoAtividade == 'videoAula') {
-
+$atividade = $this->data['viewAtividade'][0] ?? null;
 ?>
-    <iframe width="560" height="315" src="<?= $url ?>" frameborder="0" allow="accelerometer; autoplay; clipboard-white;
-    encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-<?php
-}
+<h2> Detalhes da atividade <?= e($atividade['nomeAtividade'] ?? '') ?> </h2>
+
+<?php if ($atividade) : ?>
+    <form method="POST" action="<?= URLADM ?>delete-atividade/index/<?= e($atividade['idAtividade']) ?>" onsubmit="return confirm('Deseja excluir esta atividade?')">
+        <?= \Core\Csrf::field() ?>
+        <input type="hidden" name="idAtividade" value="<?= e($atividade['idAtividade']) ?>">
+        <button type="submit">Deletar</button>
+    </form><br>
+<?php endif; ?>
+
+<hr>
+
+<?php if ($atividade) : ?>
+    ID: <?= e($atividade['idAtividade']) ?> <br>
+    Nome da aula: <?= e($atividade['nomeAtividade']) ?> <br>
+    Descrição: <?= e($atividade['descricao']) ?> <br>
+    Atividade: <?= e($atividade['url']) ?> <br>
+    iD do curso: <?= e($atividade['idAula']) ?> <br> <br>
+
+    <?php if ($atividade['tipoAtividade'] == 'videoAula') : ?>
+        <iframe width="560" height="315" src="<?= safe_url($atividade['url']) ?>" frameborder="0" allow="accelerometer; autoplay; clipboard-white;
+        encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <?php endif; ?>
+<?php endif; ?>

@@ -52,16 +52,13 @@
         <th>Descrição</th>
         <th>Ação</th>
     </tr>
-    <?php
-    foreach ($this->data['listCursos'] as $curso) {
-        extract($curso);
-        echo "<tr>";
-        echo "<td>$idCurso</td>";
-        echo "<td class='emphasized'>$nomeCurso</td>";
-        echo "<td>$objetivos</td>";
-        echo "<td>$descricao</td>";
-        echo "<td class='view-button'><a class='custom-button' href='" . URLADM . "view-curso/index/$idCurso'>Visualizar</a></td>";
-        echo "</tr>";
-    }
-    ?>
+    <?php foreach ($this->data['listCursos'] as $curso) : ?>
+        <tr>
+            <td><?= e($curso['idCurso']) ?></td>
+            <td class='emphasized'><?= e($curso['nomeCurso']) ?></td>
+            <td><?= sanitize_html($curso['objetivos']) ?></td>
+            <td><?= sanitize_html($curso['descricao']) ?></td>
+            <td class='view-button'><a class='custom-button' href='<?= URLADM ?>view-curso/index/<?= e($curso['idCurso']) ?>'>Visualizar</a></td>
+        </tr>
+    <?php endforeach; ?>
 </table>

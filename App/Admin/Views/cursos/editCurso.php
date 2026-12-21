@@ -26,7 +26,7 @@ if (isset($_SESSION['msg'])) {
                 $idCurso = $valueForm['idCurso'];
             }
             ?>
-            <input type="hidden" class="idCurso" placeholder="" name="idCurso" id="name" value="<?= $idCurso ?>" required="required">
+            <input type="hidden" class="idCurso" placeholder="" name="idCurso" id="name" value="<?= e($idCurso) ?>" required="required">
 
             <?php
             $nomeCurso = "";
@@ -35,7 +35,7 @@ if (isset($_SESSION['msg'])) {
             }
             ?>
             <div class="inputBox" for="name">
-                <input type="text" placeholder="" name="nomeCurso" id="name" value="<?= $nomeCurso ?>" required="required">
+                <input type="text" placeholder="" name="nomeCurso" id="name" value="<?= e($nomeCurso) ?>" required="required">
                 <span> Nome do Curso</span>
                 <i></i>
             </div>
@@ -47,7 +47,7 @@ if (isset($_SESSION['msg'])) {
             }
             ?>
             <div class="inputBox" for="name">
-                <input type="text" placeholder="" name="subtituloCurso" id="sub-name" value="<?php echo $subtituloCurso ?>" required="required">
+                <input type="text" placeholder="" name="subtituloCurso" id="sub-name" value="<?= e($subtituloCurso) ?>" required="required">
                 <span> Subtitulo do Curso</span>
                 <i></i>
             </div>
@@ -63,7 +63,7 @@ if (isset($_SESSION['msg'])) {
                 }
                 ?>
                 <textarea placeholder="Descrição" name="descricao" id="editor" required="required" maxlength="512">
-                    <?= $descricao ?>
+                    <?= e($descricao) ?>
                 </textarea>
                 <br>
             </div>
@@ -81,7 +81,7 @@ if (isset($_SESSION['msg'])) {
                 }
                 ?>
                 <textarea placeholder="Objetivos" name="objetivos" id="editor2" required="required">
-                    <?= $objetivos ?>
+                    <?= e($objetivos) ?>
                 </textarea>
                 <br>
             </div>
@@ -99,7 +99,7 @@ if (isset($_SESSION['msg'])) {
                 }
                 ?>
                 <textarea placeholder="Requisitos Básicos" name="requisitos" id="editor3" required="required">
-                    <?= $requisitos ?>
+                    <?= e($requisitos) ?>
                 </textarea>
                 <br>
             </div>

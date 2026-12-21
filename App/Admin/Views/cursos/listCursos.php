@@ -19,7 +19,7 @@
                 $pesquisa = $valueForm['pesquisa'];
             }
             ?>
-            <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?php echo $pesquisa ?>">
+            <input type="text" name="pesquisa" class="searchTerm" placeholder="Search" value="<?= e($pesquisa) ?>">
             <button type="submit" class="searchButton" name="pesquisar" value="pesquisar">
                 <span class="material-symbols-sharp"> search </span>
             </button>
@@ -29,11 +29,11 @@
     <!-- Table de cursos -->
     <div class="cursos-wrapper">
         <?php foreach ($this->data['listCursos'] as $curso) : ?>
-            <div class="curso" onclick="viewCurso(<?= $curso['idCurso'] ?>)">
-                <img src="<?= URLSRC; ?>assets/data/cursos/<?= $curso['idCurso'] . '/' . $curso['imagem']; ?>">
+            <div class="curso" onclick="viewCurso(<?= (int) $curso['idCurso'] ?>)">
+                <img src="<?= URLSRC ?>assets/data/cursos/<?= e($curso['idCurso'] . '/' . $curso['imagem']) ?>">
                 <p style="display: none;" class='sub-titulo-list'></p>
-                <h2> <?= $curso['nomeCurso'] ?></h2>
-                <p class='sub-titulo-list'><?= $curso['subtituloCurso'] ?> </p>
+                <h2> <?= e($curso['nomeCurso']) ?></h2>
+                <p class='sub-titulo-list'><?= e($curso['subtituloCurso']) ?> </p>
             </div>
         <?php endforeach; ?>
     </div>

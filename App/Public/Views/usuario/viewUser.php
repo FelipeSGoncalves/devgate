@@ -1,32 +1,29 @@
+<h2> Detalhes do usuário </h2>
 <?php
-
-echo "<h2> Detalhes do usuário </h2>";
-
 if (isset($_SESSION['msg'])) {
     echo $_SESSION['msg'];
     unset($_SESSION['msg']);
 }
 
-if (!empty($this->data['viewUser'])) {
-    extract($this->data['viewUser'][0]);
-    
-    echo "Nome usuário: $nomeUsuario <br>";
-    echo "Nome completo: $nomeCompleto <br>";
-    echo "Email: $email <br>";
-    echo "Data de nascimento: $dtNascimento <br>";
-    echo "CPF: $cpf <br>";
-    echo "Telefone: $telefone <br> <br>";
+$user = $this->data['viewUser'][0] ?? null;
+?>
+<?php if ($user) : ?>
+    Nome usuário: <?= e($user['nomeUsuario']) ?> <br>
+    Nome completo: <?= e($user['nomeCompleto']) ?> <br>
+    Email: <?= e($user['email']) ?> <br>
+    Data de nascimento: <?= e($user['dtNascimento']) ?> <br>
+    CPF: <?= e($user['cpf']) ?> <br>
+    Telefone: <?= e($user['telefone']) ?> <br> <br>
 
-    if (isset($idEndereco)) {
-        echo "<hr>";
+    <?php if (isset($user['idEndereco'])) : ?>
+        <hr>
+        Endereço do usuário <br><br>
+        ID: <?= e($user['idEndereco']) ?> <br>
+        CEP: <?= e($user['cep']) ?> <br>
+        País: <?= e($user['pais']) ?> <br>
+        Estado: <?= e($user['estado']) ?> <br>
+        Cidade: <?= e($user['cidade']) ?> <br>
+    <?php endif; ?>
 
-        echo "Endereço do usuário <br><br>";
-        echo "ID: $idEndereco <br>";
-        echo "CEP: $cep <br>";
-        echo "País: $pais <br>";
-        echo "Estado: $estado <br>";
-        echo "Cidade: $cidade <br>";
-    }
-
-    echo "<a href='" . URL . "acesso-adm/index/" . "'> Acesso ADM </a><br><br>";
-}
+    <a href='<?= URL ?>acesso-adm/index/'> Acesso ADM </a><br><br>
+<?php endif; ?>

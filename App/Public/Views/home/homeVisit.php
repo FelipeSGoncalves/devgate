@@ -19,8 +19,8 @@
                 <li><a href="">Sobre</a></li>
 
                 <li class="login-mobile">
-                    <a href="<?= URL;?>cadastro-user">
-                        <img src="<?= URL;?>assets/img/user 1.svg" alt="Delineado de uma pessoa"> 
+                    <a href="<?= URL ?>cadastro-user">
+                        <img src="<?= URL ?>assets/img/user 1.svg" alt="Delineado de uma pessoa"> 
                         Login
                     </a>
                 </li>
@@ -38,8 +38,8 @@
             </ul>
 
             <div class="login-btn">
-                <a href="<?= URL;?>cadastro-user">
-                    <img src="<?= URL;?>assets/img/user 1.svg" alt="Delineado de uma pessoa" />
+                <a href="<?= URL ?>cadastro-user">
+                    <img src="<?= URL ?>assets/img/user 1.svg" alt="Delineado de uma pessoa" />
                 </a>
             </div>
         </nav>
@@ -56,9 +56,9 @@
     <main>
         <div class="mobile-view">
             <div class="cursos-select-mobile">
-                <img src="<?= URL;?>assets/img/html.png" alt="" />
-                <img src="<?= URL;?>assets/img/java.png" alt="" />
-                <img src="<?= URL;?>assets/img/css.png" alt="" />
+                <img src="<?= URL ?>assets/img/html.png" alt="" />
+                <img src="<?= URL ?>assets/img/java.png" alt="" />
+                <img src="<?= URL ?>assets/img/css.png" alt="" />
             </div>
             <div class="curso1-content-mobile">
                 <h4>HTML 5 Básico</h4>
@@ -91,7 +91,7 @@
 
         <div class="desktop-view">
             <div class="curso">
-                <img src="<?= URL;?>assets/img/html.png" alt="" />
+                <img src="<?= URL ?>assets/img/html.png" alt="" />
                 <div class="left-curso">
 
                     <h4>HTML 5 Básico</h4>
@@ -106,7 +106,7 @@
             <hr />
 
             <div class="curso">
-                <img src="<?= URL;?>assets/img/java.png" alt="" />
+                <img src="<?= URL ?>assets/img/java.png" alt="" />
                 <div class="left-text">
                     <h4>Java e Orientação a Objeto</h4>
                     <p>
@@ -120,7 +120,7 @@
             <hr />
 
             <div class="curso">
-                <img src="<?= URL;?>assets/img/css.png" alt="" />
+                <img src="<?= URL ?>assets/img/css.png" alt="" />
                 <div class="left-text">
 
                     <h4>CSS e Estilização de Páginas</h4>
@@ -144,7 +144,7 @@
             </div>
 
             <div class="card">
-                <img src="<?= URL;?>assets/img/Icon-foco.png " alt="" />
+                <img src="<?= URL ?>assets/img/Icon-foco.png " alt="" />
                 <h4>Foco de aprendizado</h4>
                 <p>
                     O mundo da programação sofre de um grande overload de informações o
@@ -154,7 +154,7 @@
                 </p>
             </div>
             <div class="card">
-                <img src="<?= URL;?>assets/img/Icon-obj.png " alt="" />
+                <img src="<?= URL ?>assets/img/Icon-obj.png " alt="" />
                 <h4>Objetivo</h4>
                 <p>
                     O mundo da programação sofre de um grande overload de informações o
@@ -164,7 +164,7 @@
                 </p>
             </div>
             <div class="card">
-                <img src="<?= URL;?>assets/img/Icon-temp.png " alt="" />
+                <img src="<?= URL ?>assets/img/Icon-temp.png " alt="" />
                 <h4>Economizar Tempo</h4>
                 <p>
                     O mundo da programação sofre de um grande overload de informações o
@@ -190,7 +190,7 @@
         </div>
         <div class="contato">
             <a target="_blank" href="https://www.gmail.com">
-                <img src="<?= URL;?>assets/img/Gmail-Logo.svg" alt="">
+                <img src="<?= URL ?>assets/img/Gmail-Logo.svg" alt="">
             </a>
         </div>
     </footer>

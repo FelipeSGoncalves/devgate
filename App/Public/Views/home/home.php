@@ -2,8 +2,8 @@
     <div class="last-class">
         <a href="">
             <div class="curso-logo">
-                <img src="<?= URLSRC; ?>assets/img/css.png" alt="" />
-                <img class="play-btn" src="<?= URLSRC; ?>assets/img/Playplay-btn.png" alt="" />
+                <img src="<?= URLSRC ?>assets/img/css.png" alt="" />
+                <img class="play-btn" src="<?= URLSRC ?>assets/img/Playplay-btn.png" alt="" />
             </div>
             <h4 class="title">
                 Continuar assistindo: Fundamentos Fundamentos Fundamentos
@@ -13,7 +13,7 @@
     </div>
     <div class="last-course">
         <a href="">
-            <img src="<?= URLSRC; ?>assets/img/css.png" alt="" />
+            <img src="<?= URLSRC ?>assets/img/css.png" alt="" />
         </a>
     </div>
     <div class="avisos">
