@@ -25,7 +25,7 @@ class ComposerStaticInitd8682522c06c22079e6849389ce7da38
     public static $prefixDirsPsr4 = array (
         'Public\\' => 
         array (
-            0 => __DIR__ . '/../..' . '/app/public',
+            0 => __DIR__ . '/../..' . '/App/Public',
         ),
         'PHPMailer\\PHPMailer\\' => 
         array (
@@ -33,11 +33,11 @@ class ComposerStaticInitd8682522c06c22079e6849389ce7da38
         ),
         'Core\\' => 
         array (
-            0 => __DIR__ . '/../..' . '/core',
+            0 => __DIR__ . '/../..' . '/Core',
         ),
         'Admin\\' => 
         array (
-            0 => __DIR__ . '/../..' . '/app/admin',
+            0 => __DIR__ . '/../..' . '/App/Admin',
         ),
     );
 

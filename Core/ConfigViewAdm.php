@@ -31,11 +31,11 @@ class ConfigViewAdm
      */
     public function loadView(): void
     {
-        if (file_exists('App/admin/' . $this->nameView . '.php')) {
-            include 'app/admin/Views/include/header.php';
-            include 'app/admin/Views/include/menu.php';
-            include 'app/admin/' . $this->nameView . '.php';
-            include 'app/admin/Views/include/footer.php';
+        if (file_exists('App/Admin/' . $this->nameView . '.php')) {
+            include 'App/Admin/Views/include/header.php';
+            include 'App/Admin/Views/include/menu.php';
+            include 'App/Admin/' . $this->nameView . '.php';
+            include 'App/Admin/Views/include/footer.php';
         } else {
             die("Erro na VIEW: Por favor tente novamente. Caso o problema persista, entre em contato com o suporte: " . EMAILADM);
         }
@@ -49,11 +49,11 @@ class ConfigViewAdm
      */
     public function loadViewForms(): void
     {
-        if (file_exists('app/admin/' . $this->nameView . '.php')) {
-            include 'app/admin/Views/include/header.php';
-            include 'app/admin/Views/include/menu.php';
-            include 'app/admin/' . $this->nameView . '.php';
-            include 'app/admin/Views/include/footer.php';
+        if (file_exists('App/Admin/' . $this->nameView . '.php')) {
+            include 'App/Admin/Views/include/header.php';
+            include 'App/Admin/Views/include/menu.php';
+            include 'App/Admin/' . $this->nameView . '.php';
+            include 'App/Admin/Views/include/footer.php';
         } else {
             die("Erro na VIEW: Por favor tente novamente. Caso o problema persista, entre em contato com o suporte: " . EMAILADM);
         }

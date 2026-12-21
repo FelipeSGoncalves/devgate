@@ -32,11 +32,11 @@
          */
         public function loadView(): void 
         {
-            if(file_exists('app/public/' . $this->nameView . '.php')){
-                include 'app/public/Views/include/VisitPage/header.php';
-                include 'app/public/Views/include/VisitPage/navBar.php';
-                include 'app/public/' . $this->nameView . '.php';
-                include 'app/public/Views/include/VisitPage/footer.php';
+            if(file_exists('App/Public/' . $this->nameView . '.php')){
+                include 'App/Public/Views/include/VisitPage/header.php';
+                include 'App/Public/Views/include/VisitPage/navBar.php';
+                include 'App/Public/' . $this->nameView . '.php';
+                include 'App/Public/Views/include/VisitPage/footer.php';
 
             }
             else{
@@ -48,11 +48,11 @@
 
         public function loadViewLog(): void 
         {
-            if(file_exists('app/public/' . $this->nameView . '.php')){
-                include 'app/public/Views/include/LogPage/header.php';
-                include 'app/public/Views/include/LogPage/navBar.php';
-                include 'app/public/' . $this->nameView . '.php';
-                include 'app/public/Views/include/LogPage/footer.php';
+            if(file_exists('App/Public/' . $this->nameView . '.php')){
+                include 'App/Public/Views/include/LogPage/header.php';
+                include 'App/Public/Views/include/LogPage/navBar.php';
+                include 'App/Public/' . $this->nameView . '.php';
+                include 'App/Public/Views/include/LogPage/footer.php';
 
             }
             else{
@@ -70,10 +70,10 @@
          */
         public function loadViewForms(): void 
         {  
-            if(file_exists('app/public/' . $this->nameView . '.php')){
-                include 'app/public/Views/include/FormPage/header.php';
-                include 'app/public/' . $this->nameView . '.php';
-                include 'app/public/Views/include/FormPage/footer.php';
+            if(file_exists('App/Public/' . $this->nameView . '.php')){
+                include 'App/Public/Views/include/FormPage/header.php';
+                include 'App/Public/' . $this->nameView . '.php';
+                include 'App/Public/Views/include/FormPage/footer.php';
             }
             else{
                 $_SESSION['msg'] = "Erro na VIEW: Por favor tente novamente. Caso o problema persista, entre em contato com o suporte: " . EMAILADM .".";

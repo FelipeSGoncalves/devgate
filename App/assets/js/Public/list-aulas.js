@@ -1,8 +1,8 @@
-let url = 'http://localhost/DevGateOficial/aula-assistida/index/'
-let url_viewAula = 'http://localhost/DevGateOficial/view-aula/viewAulaAJAX/'
+let url = BASE_URL + 'aula-assistida/index/'
+let url_viewAula = BASE_URL + 'view-aula/viewAulaAJAX/'
 let url_listAtividades =
-  'http://localhost/DevGateOficial/list-atividades/listAtividadesAJAX/'
-let url_files = 'http://localhost/DevGateOficial/app/assets/data/atividades/'
+  BASE_URL + 'list-atividades/listAtividadesAJAX/'
+let url_files = BASE_URL + 'App/assets/data/atividades/'
 
 function checkAula(idAula) {
 

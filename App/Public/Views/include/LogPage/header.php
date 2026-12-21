@@ -25,6 +25,7 @@ if (!defined('D3V3G4T3')) {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@48,400,0,0" />
 
     <!-- JavaScript -->
+    <script>const BASE_URL = <?= json_encode(URL, JSON_HEX_TAG) ?>;</script>
     <script type="text/javascript" src="<?= URLSRC ?>assets/js/Public/modal-listCursos.js" defer></script>
     <script type="text/javascript" src="<?= URLSRC ?>assets/js/Public/list-aulas.js" defer></script>
     <script type="text/javascript" src="<?= URLSRC ?>assets/js/Public/side-menu.js" defer></script>

@@ -34,6 +34,7 @@ if (!defined('D3V3G4T3')) {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 
     <!-- LINK SCRIPT -->
+    <script>const BASE_URL = <?= json_encode(URL, JSON_HEX_TAG) ?>;</script>
     <script type="text/javascript" src="<?= URLSRC ?>assets/js/Admin/menu.js" defer></script>
 
     <script type="text/javascript" src="<?= URLSRC ?>assets/js/Admin/edit-emailServer.js" defer></script>

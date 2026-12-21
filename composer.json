@@ -17,9 +17,9 @@
 
     "autoload": {
         "psr-4": {
-            "Core\\": "core",
-            "Public\\": "app/public",
-            "Admin\\": "app/admin"
+            "Core\\": "Core",
+            "Public\\": "App/Public",
+            "Admin\\": "App/Admin"
         }
     },
     "require": {

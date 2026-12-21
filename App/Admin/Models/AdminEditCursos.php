@@ -140,7 +140,7 @@ class AdminEditCursos
     {
         $this->fileName = $this->data['imagem'];
         $this->tmpName = $this->fileInfo['tmp_name'];
-        $this->directory = 'app/assets/data/cursos/' . $this->data['idCurso'] . '/';
+        $this->directory = 'App/assets/data/cursos/' . $this->data['idCurso'] . '/';
 
         $uploadFile = new \Admin\Models\helper\AdminUpload();
         $uploadFile->upload($this->directory, $this->tmpName, $this->fileName);

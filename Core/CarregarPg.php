@@ -18,7 +18,7 @@ class CarregarPg
     private string $urlParameter;
 
     /** @var string $classLoad Controller que deve ser carregada */
-    private string|null $classLoad;
+    private string|null $classLoad = null;
 
     /** @var array $listPgPublica Recebe a lista de páginas publicas do site */
     private array $listPgPublica;
@@ -39,6 +39,11 @@ class CarregarPg
         $this->urlParameter = $urlParameter;
 
         $this->pgPublic();
+
+        // Sem classe definida, o acesso foi negado e o redirecionamento já foi enviado
+        if ($this->classLoad === null) {
+            return;
+        }
 
         if (class_exists($this->classLoad)) {
             $this->loadMetodo();

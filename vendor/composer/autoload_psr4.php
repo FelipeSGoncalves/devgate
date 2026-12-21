@@ -6,8 +6,8 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Public\\' => array($baseDir . '/app/public'),
+    'Public\\' => array($baseDir . '/App/Public'),
     'PHPMailer\\PHPMailer\\' => array($vendorDir . '/phpmailer/phpmailer/src'),
-    'Core\\' => array($baseDir . '/core'),
-    'Admin\\' => array($baseDir . '/app/admin'),
+    'Core\\' => array($baseDir . '/Core'),
+    'Admin\\' => array($baseDir . '/App/Admin'),
 );

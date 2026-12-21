@@ -19,20 +19,23 @@ abstract class Config
      */
     protected function config(): void
     {
+        // URL base do sistema. No Docker vem do .env (APP_URL); sem ela, vale o endereço usado no XAMPP
+        $url = rtrim($this->env('APP_URL', 'http://localhost/DevGateOficial'), '/') . '/';
+
         // URL padrão do sistema
-        define('URL', 'http://localhost/DevGateOficial/');
+        define('URL', $url);
 
         // URL para a área administrativa do sistema
-        define('URLADM', 'http://localhost/DevGateOficial/admin-');
+        define('URLADM', $url . 'admin-');
 
         //URL para a utilização de assets
-        define('URLSRC', 'http://localhost/DevGateOficial/app/');
+        define('URLSRC', $url . 'App/');
 
         //URL para as imagems de curso 
-        define('URL_curso', 'http://localhost/DevGateOficial/app/assets/data/cursos/');
+        define('URL_curso', $url . 'App/assets/data/cursos/');
 
         //URL para as imagems de atividade
-        define('URL_atividade', 'http://localhost/DevGateOficial/app/assets/data/atividades/');
+        define('URL_atividade', $url . 'App/assets/data/atividades/');
 
         define('CONTROLLER', 'Login');
         define('METODO', 'index');
@@ -40,13 +43,27 @@ abstract class Config
 
         //Credenciais do banco de dados
         define('DB', 'mysql');
-        define('HOST', 'localhost');
-        define('USER', 'root');
-        define('PASS', 'root');
-        define('DBNAME', 'devgate_database');
-        define('PORT', 3306);
+        define('HOST', $this->env('DB_HOST', 'localhost'));
+        define('USER', $this->env('DB_USER', 'root'));
+        define('PASS', $this->env('DB_PASS', 'root'));
+        define('DBNAME', $this->env('DB_NAME', 'devgate_database'));
+        define('PORT', (int) $this->env('DB_PORT', '3306'));
 
         //Credencias de contato
-        define('EMAILADM', 'DevGateOficial@gmail.com');
-    } 
+        define('EMAILADM', $this->env('EMAIL_ADM', 'DevGateOficial@gmail.com'));
+    }
+
+    /**
+     * Lê uma variável de ambiente, usando o valor padrão quando ela não existe ou está vazia.
+     *
+     * @param string $name Nome da variável
+     * @param string $default Valor padrão
+     * @return string
+     */
+    private function env(string $name, string $default): string
+    {
+        $value = getenv($name);
+
+        return ($value === false || $value === '') ? $default : $value;
+    }
 }

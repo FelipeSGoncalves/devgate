@@ -112,7 +112,7 @@ class AdminEditAtividade
     {
         $this->fileName = $this->data['url'];
         $this->tmpName = $this->fileInfo['tmp_name'];
-        $this->directory = 'app/assets/data/atividades/' . $this->data['idAtividade'] . '/';
+        $this->directory = 'App/assets/data/atividades/' . $this->data['idAtividade'] . '/';
 
         $uploadFile = new \Admin\Models\helper\AdminUpload();
         $uploadFile->upload($this->directory, $this->tmpName, $this->fileName);

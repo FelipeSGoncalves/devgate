@@ -21,7 +21,7 @@ window.addEventListener('resize', () => {
 const cadastro_curso = document.getElementById('cadastro_curso')
 window.addEventListener('load', function() {
 
-  if(this.window.location.href == "http://localhost/DevGateOficial/admin-cadastro-curso/index"){
+  if(this.window.location.href == BASE_URL + "admin-cadastro-curso/index"){
     cadastro_curso.classList.add("active");
   } else{
     cadastro_curso.classList.remove("active");
