@@ -47,7 +47,7 @@ class PublicDelete extends PublicConn
     public function executeDelete(string $table, string $id): void
     {
         $this->table = $table;
-        $this->id = $id;
+        $this->id = (string) (int) $id;
         $this->column = "id" . ucwords($this->table);
         $this->query = "DELETE FROM {$this->table} WHERE {$this->column} = {$this->id} ";
         $this->executeInstruction();

@@ -45,7 +45,6 @@ class AdminDeleteAula
 
         $this->listAtividades = $viewAulas->getResult();
 
-        var_dump($this->listAtividades);
 
         $this->deleteAtividades();
     }

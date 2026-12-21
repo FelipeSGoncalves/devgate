@@ -26,7 +26,6 @@ class AdminCadastroAula
         $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
 
         if ((!empty($id)) and (empty($this->dataForm['CadastrarAula']))) {
-            var_dump($this->dataForm);
 
             $this->id = (int) $id;
             $viewCurso = new \Admin\Models\AdminCadastroAula();

@@ -51,6 +51,13 @@ abstract class Config
 
         //Credencias de contato
         define('EMAILADM', $this->env('EMAIL_ADM', 'DevGateOficial@gmail.com'));
+
+        //Servidor de e-mail. Sem SMTP_HOST, vale o que está na tabela adms_email
+        define('SMTPHOST', $this->env('SMTP_HOST', ''));
+        define('SMTPPORT', (int) $this->env('SMTP_PORT', '587'));
+        define('SMTPUSER', $this->env('SMTP_USER', ''));
+        define('SMTPPASS', $this->env('SMTP_PASS', ''));
+        define('SMTPFROM', $this->env('SMTP_FROM', SMTPUSER));
     }
 
     /**

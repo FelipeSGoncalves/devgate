@@ -1,7 +1,6 @@
 <?php
 if (isset($this->data['form'])) {
     $valueForm = $this->data['form'];
-    var_dump($valueForm);
 }
 ?>
 <main class="main-list-curso">

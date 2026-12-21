@@ -2,7 +2,6 @@
 
 if (isset($this->data['form'][0])) {
     $valueForm = $this->data['form'][0];
-    var_dump($valueForm);
 }
 
 if (isset($_SESSION['msg'])) {

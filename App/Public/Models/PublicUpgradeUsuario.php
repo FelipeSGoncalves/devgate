@@ -38,7 +38,9 @@ class PublicUpgradeUsuario
      */
     public function create(array $data = null)
     {
-        $this->data = $data;
+        $this->data = \Core\Campos::only($data, [
+            'cpf', 'telefone', 'nomeLogradouro', 'numero', 'complemento', 'cep', 'bairro', 'cidade', 'estado', 'pais'
+        ]);
 
         $valEmptyField = new \Public\Models\helper\val\PublicValEmptyField();
         $valEmptyField->valField($this->data);

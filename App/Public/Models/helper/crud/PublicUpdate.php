@@ -44,6 +44,11 @@ class PublicUpdate extends PublicConn
 
     public function executeUpdate(string $table, array $data, string|null $terms = null, string|null $parseString = null, array $params = []): void
     {
+        if (!\Core\Campos::valid($data)) {
+            $this->result = null;
+            return;
+        }
+
         $this->table = $table;
         $this->data = $data;
         $this->terms = $terms;
@@ -102,6 +107,5 @@ class PublicUpdate extends PublicConn
     {
         $this->conn = $this->connectDb();
         $this->update = $this->conn->prepare($this->query);
-        var_dump($this->query);
     }
 }

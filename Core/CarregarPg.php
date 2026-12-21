@@ -143,7 +143,7 @@ class CarregarPg
             "AdminListCursos", "AdminListAulas", "AdminListAtividades",
             "AdminViewCurso", "AdminViewAula", "AdminViewAtividade",
             "AdminDeleteCurso", "AdminDeleteAula", "AdminDeleteAtividade",
-            "AdminEditCurso", "AdminEditAula", "AdminEditAtividade", "AdminEditImageCurso","AdminUpgradeUsuario"
+            "AdminEditCurso", "AdminEditAula", "AdminEditAtividade", "AdminEditImageCurso"
         ];
 
 
@@ -163,7 +163,7 @@ class CarregarPg
 
     private function pgAdminPrivate(): void
     {
-        $this->lisgPgAdminPrivate = ["AdminListUsuarios", "AdminViewUsuario", "AdminDeleteUsuario", "AdminEditEmailInfo", "AdminListSolicitacoes"];
+        $this->lisgPgAdminPrivate = ["AdminListUsuarios", "AdminViewUsuario", "AdminDeleteUsuario", "AdminEditEmailInfo", "AdminListSolicitacoes", "AdminUpgradeUsuario"];
 
         if ($_SESSION['user_tipoUsuario'] == 'administrador') {
             if (in_array($this->urlController, $this->lisgPgAdminPrivate)) {

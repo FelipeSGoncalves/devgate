@@ -47,13 +47,13 @@ class AdminListCursos
 
     public function cursoSearch(string $key = null): void
     {
-        $pesquisa = $key;
+        $parametros = http_build_query(['pesquisa' => '%' . $key . '%']);
         $listCurso = new \Admin\Models\helper\crud\AdminRead();
-        $listCurso->fullRead("SELECT * FROM curso WHERE nomeCurso LIKE '%{$key}%'
-                                                        or subtituloCurso LIKE '%{$key}%' 
-                                                        or descricao LIKE '%{$key}%'
-                                                        or objetivos LIKE '%{$key}%'
-                                                        or requisitos LIKE '%{$key}%'");
+        $listCurso->fullRead("SELECT * FROM curso WHERE nomeCurso LIKE :pesquisa
+                                                        or subtituloCurso LIKE :pesquisa 
+                                                        or descricao LIKE :pesquisa
+                                                        or objetivos LIKE :pesquisa
+                                                        or requisitos LIKE :pesquisa", $parametros);
         $this->resultBd = $listCurso->getResult();
 
         if ($this->resultBd) {

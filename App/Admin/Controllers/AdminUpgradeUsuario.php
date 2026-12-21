@@ -15,7 +15,6 @@ class AdminUpgradeUsuario
      */
     public function index(int|string|null $id = null): void
     {
-        var_dump($id);
         $upgrade = array(
             'tipoUsuario' => 'professor',
             'adms_user_sits' => 1
@@ -31,7 +30,6 @@ class AdminUpgradeUsuario
 
     public function recusar(int|string|null $id = null): void
     {
-        var_dump($id);
         $upgrade = array(
             'adms_user_sits' => 1
         );

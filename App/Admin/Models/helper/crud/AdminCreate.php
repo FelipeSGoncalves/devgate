@@ -56,6 +56,11 @@ class AdminCreate extends AdminConn
      */
     public function executeCreate(string $table, array $data): void
     {
+        if (!\Core\Campos::valid($data)) {
+            $this->result = null;
+            return;
+        }
+
         $this->table = $table;
         $this->data = $data;
 

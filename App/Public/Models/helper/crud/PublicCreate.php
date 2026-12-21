@@ -57,6 +57,11 @@ class PublicCreate extends PublicConn
      */
     public function executeCreate(string $table, array $data): void
     {
+        if (!\Core\Campos::valid($data)) {
+            $this->result = null;
+            return;
+        }
+
         $this->table = $table;
         $this->data = $data;
 
@@ -86,13 +91,11 @@ class PublicCreate extends PublicConn
      */
     private function executeInstruction(): void 
     {
-        var_dump($this->data);
         $this->connection();
         try{
             $this->insert->execute($this->data);
             $this->result = $this->conn->lastInsertId();
         }catch(PDOException $err){
-            echo "catch";
             $this->result = null;
         }
     }
@@ -105,7 +108,6 @@ class PublicCreate extends PublicConn
      */
     private function connection(): void
     {   
-        var_dump($this->query);
         $this->conn = $this->connectDb();
         $this->insert = $this->conn->prepare($this->query);
     }

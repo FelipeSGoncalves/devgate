@@ -85,7 +85,6 @@ class PublicLogin
         if (password_verify($this->data['password'], $this->resultBd[0]['senha'])) {
             //$_SESSION['msg'] = "<p style='color: green'> Login realizado com sucesso! </p>";
 
-            var_dump($this->resultBd[0]);
             $_SESSION['user_idUsuario'] = $this->resultBd[0]['idUsuario'];
             $_SESSION['user_nomeCompleto'] = $this->resultBd[0]['nomeCompleto'];
             $_SESSION['user_email'] = $this->resultBd[0]['email'];

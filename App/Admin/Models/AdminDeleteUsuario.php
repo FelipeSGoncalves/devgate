@@ -40,7 +40,7 @@ class AdminDeleteUsuario
     */
     public function deleteUsuario($idUsuario): void
     {
-        $this->idUsuario = $idUsuario;
+        $this->idUsuario = (int) $idUsuario;
 
         $this->deleteRegister();
 
@@ -103,7 +103,6 @@ class AdminDeleteUsuario
             $deleteProfessor = new \Admin\Models\helper\crud\AdminDelete();
             $deleteProfessor->executeDelete("usuario", $this->idUsuario);
 
-            var_dump($deleteProfessor->getResult());
         } else {
             $_SESSION['msg'] = "<p style='color: red;'> Ocorreu um erro ao deletar o endereço do usuario!</p>";
             $this->result = false;

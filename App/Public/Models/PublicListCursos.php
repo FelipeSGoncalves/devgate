@@ -49,14 +49,14 @@ class PublicListCursos
 
     public function cursoSearch(string $key = null): void
     {
-        $pesquisa = $key;
+        $parametros = http_build_query(['idUsuario' => $_SESSION['user_idUsuario'], 'pesquisa' => '%' . $key . '%']);
         $listCurso = new \Public\Models\helper\crud\PublicRead();
         $listCurso->fullRead("SELECT curso.* FROM curso
                                 LEFT JOIN usuario_has_curso AS reg ON curso.idCurso = reg.curso_idCurso
                                 AND reg.usuario_idUsuario = :idUsuario
                                 WHERE reg.curso_idCurso IS NULL AND 
-                                (nomeCurso LIKE '%{$key}%'
-                                or subtituloCurso LIKE '%{$key}%')", "idUsuario={$_SESSION['user_idUsuario']}");
+                                (nomeCurso LIKE :pesquisa
+                                or subtituloCurso LIKE :pesquisa)", $parametros);
         $this->resultBd = $listCurso->getResult();
 
         if ($this->resultBd) {

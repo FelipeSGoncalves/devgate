@@ -38,7 +38,6 @@ class AdminValImg
     public function validadeImg(string $mimeType): void
     {
         $this->mimeType = $mimeType;
-        var_dump($this->mimeType);
 
         switch ($this->mimeType) {
             case 'image/jpeg':

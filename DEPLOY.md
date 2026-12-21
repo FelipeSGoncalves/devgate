@@ -1,17 +1,31 @@
-# Rodar a Devgate no Ubuntu com Docker
+# Instalar a Devgate no Ubuntu com Docker
 
-Precisa de Docker com o plugin Compose (`docker compose version` tem que responder).
+A Devgate roda separada dos outros projetos do servidor: tem containers, rede e banco próprios.
+A única coisa que não pode repetir é a porta. O padrão aqui é a 8081.
 
-> **Não abra para a internet ainda.** Há correções de segurança pendentes. Por enquanto, use só na rede local.
-
-## Subir pela primeira vez
+## 1. Conferir o servidor
 
 ```bash
+docker compose version
+sudo ss -ltnp | grep ':8081 '
+hostname -I
+```
+
+- O primeiro comando precisa mostrar uma versão.
+- O segundo não pode mostrar nada. Se mostrar, a 8081 está ocupada: escolha outra porta e use-a no lugar de 8081 nos próximos passos.
+- O primeiro IP do terceiro comando é o do servidor. Os exemplos usam `192.168.0.10`.
+
+## 2. Baixar o projeto
+
+```bash
+cd ~
 git clone https://github.com/FelipeSGoncalves/devgate.git
 cd devgate
 ```
 
-Na pasta do projeto:
+## 3. Configurar
+
+Cria o `.env` e gera as senhas do banco:
 
 ```bash
 cp .env.example .env
@@ -19,43 +33,58 @@ sed -i "s/^DB_PASS=.*/DB_PASS=$(openssl rand -hex 24)/; s/^DB_ROOT_PASS=.*/DB_RO
 nano .env
 ```
 
-No `.env`, ajuste:
+No editor, ajuste estas linhas com o IP do servidor:
 
-- `APP_BIND`: o IP do servidor na rede local (veja com `hostname -I`).
-- `APP_PORT`: uma porta livre. Confira as ocupadas com `sudo ss -ltnp`; o mooc-ifpr pode já usar a 8080.
-- `APP_URL`: o endereço usado no navegador, por exemplo `http://192.168.0.10:8080`. Se estiver errado, o site abre sem estilo e os links quebram.
+```
+APP_URL=http://192.168.0.10:8081
+APP_BIND=192.168.0.10
+APP_PORT=8081
+```
 
-Depois:
+`APP_URL` tem que ser igual ao endereço digitado no navegador. Se estiver errado, o site abre sem estilo e os links quebram.
+
+Para o cadastro e a recuperação de senha funcionarem, preencha também as linhas `SMTP_`. Dá para fazer depois.
+
+## 4. Subir
 
 ```bash
 docker compose up -d --build
 docker compose ps
 ```
 
-O banco é importado sozinho, com os cursos e usuários de exemplo.
+A primeira vez leva alguns minutos. No fim, `app` e `db` devem aparecer como `Up`. Os cursos e usuários de exemplo entram sozinhos.
 
-## Trocar as senhas de exemplo
+## 5. Trocar as senhas de exemplo
 
-As senhas do README são públicas. Este comando gera uma nova para cada usuário e mostra na tela uma única vez:
+As senhas do README são públicas. Este comando gera uma nova para cada usuário e mostra uma única vez, então anote:
 
 ```bash
 docker compose exec app php docker/definir-senha.php --todos
 ```
 
-O administrador é `MarcelaDosGatos`. Para trocar só uma: `docker/definir-senha.php MarcelaDosGatos`.
+Para trocar só uma: `docker compose exec app php docker/definir-senha.php MarcelaDosGatos`.
 
-## E-mail
+## 6. Entrar
 
-Confirmação de cadastro e recuperação de senha usam o SMTP gravado no banco, que hoje é uma caixa de testes
-do Mailtrap: os e-mails não chegam a ninguém. Configure um SMTP real no painel, em `admin-edit-email-info/index`.
+Abra o endereço do `APP_URL` e entre como `MarcelaDosGatos`, que é a administradora, com a senha do passo 5.
+
+## Antes de abrir para a internet
+
+Coloque HTTPS na frente (Nginx, Caddy ou o proxy que o servidor já usa), senão as senhas trafegam abertas.
+Nesse caso use `APP_BIND=127.0.0.1` e `APP_URL=https://seu-dominio`, com o proxy apontando para `127.0.0.1:8081`.
+Se o proxy também rodar em container, ele não alcança `127.0.0.1` do servidor e precisa entrar na rede `devgate_default`.
+
+As portas publicadas pelo Docker passam por cima do `ufw`.
 
 ## Dia a dia
 
+Rode na pasta do projeto:
+
 ```bash
-docker compose logs -f app       # ver erros
-git pull                         # baixar código novo
-docker compose up -d --build     # aplicar código novo ou mudança no .env
-docker compose down              # parar (os dados ficam)
+docker compose logs -f app                      # ver erros
+git pull && docker compose up -d --build        # atualizar
+docker compose up -d                            # aplicar mudança no .env
+docker compose down                             # parar (os dados ficam)
 ```
 
 `docker compose down -v` apaga o banco e os arquivos enviados.

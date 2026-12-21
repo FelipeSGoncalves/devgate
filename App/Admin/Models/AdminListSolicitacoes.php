@@ -44,11 +44,11 @@ class AdminListSolicitacoes
 
     public function UsuarioSearch(string $key = null): void
     {
-        $pesquisa = $key;
+        $parametros = http_build_query(['pesquisa' => '%' . $key . '%']);
         $listUsers = new \Admin\Models\helper\crud\AdminRead();
-        $listUsers->fullRead("SELECT * FROM usuario WHERE nomeCompleto LIKE '%{$key}%'
-                                                        or email LIKE '%{$key}%' 
-                                                        or nomeUsuario LIKE '%{$key}%'");
+        $listUsers->fullRead("SELECT * FROM usuario WHERE nomeCompleto LIKE :pesquisa
+                                                        or email LIKE :pesquisa 
+                                                        or nomeUsuario LIKE :pesquisa", $parametros);
         $this->resultBd = $listUsers->getResult();
 
         if ($this->resultBd) {

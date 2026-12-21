@@ -90,8 +90,6 @@ class AdminCadastroCurso
      */
     private function add(): void
     {
-        var_dump($this->data);
-        var_dump($this->fileInfo);
 
         $cadastrarCurso = new \Admin\Models\helper\crud\AdminCreate();
         $cadastrarCurso->executeCreate("curso", $this->data);
@@ -119,7 +117,6 @@ class AdminCadastroCurso
         $this->tmpName = $this->fileInfo['tmp_name'];
         $this->directory ='App/assets/data/cursos/' . $this->idCurso . '/';
 
-        var_dump($this->directory);
 
         $uploadFile = new \Admin\Models\helper\AdminUpload();
         $uploadFile->upload($this->directory, $this->tmpName, $this->fileName);

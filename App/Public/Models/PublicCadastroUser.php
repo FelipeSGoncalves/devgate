@@ -40,7 +40,9 @@ class PublicCadastroUser
      */
     public function create(array $data = null)
     {
-        $this->data = $data;
+        // Só estes campos vêm do formulário. Tipo e situação do usuário ficam com o padrão do sistema
+        $this->data = \Core\Campos::only($data, ['nomeUsuario', 'nomeCompleto', 'email', 'senha', 'dtNascimento']);
+        $this->data['tipoUsuario'] = 'aluno';
 
         $valEmptyField = new \Public\Models\helper\val\PublicValEmptyField();
         $valEmptyField->valField($this->data);
@@ -94,7 +96,6 @@ class PublicCadastroUser
         $cadastrarUser = new \Public\Models\helper\crud\PublicCreate();
         $cadastrarUser->executeCreate("usuario", $this->data);
 
-        var_dump($this->data, $cadastrarUser->getResult());
 
         if ($cadastrarUser->getResult()) {
             $this->sendEmail();

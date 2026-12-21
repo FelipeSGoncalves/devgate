@@ -86,6 +86,16 @@ class PublicSendEmail
             $this->dataInfoEmail['smtpsecure'] = $this->resultBd[0]['smtpsecure'];
             $this->dataInfoEmail['port'] = $this->resultBd[0]['port'];
             
+            if (SMTPHOST !== '') {
+                $this->dataInfoEmail['host'] = SMTPHOST;
+                $this->dataInfoEmail['port'] = SMTPPORT;
+                $this->dataInfoEmail['username'] = SMTPUSER;
+                $this->dataInfoEmail['password'] = SMTPPASS;
+                $this->dataInfoEmail['smtpsecure'] = SMTPPORT === 465 ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
+                $this->dataInfoEmail['fromEmail'] = SMTPFROM;
+                $this->fromEmail = SMTPFROM;
+            }
+
             $this->sendEmailPhpMailer();
         }else{
             $this->result = false;

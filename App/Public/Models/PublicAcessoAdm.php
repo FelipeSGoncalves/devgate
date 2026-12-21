@@ -42,8 +42,6 @@ class PublicAcessoAdm
 
     private function valUserType()
     {
-        var_dump($this->resultBd);
-        var_dump($this->resultBd[0]['tipoUsuario']);
 
         if($this->resultBd[0]['tipoUsuario'] != 'aluno'){
             $this->result = true;

@@ -17,7 +17,6 @@ class AcessoAdm
         $validarTipo = new \Public\Models\PublicAcessoAdm();
         $validarTipo->acess();
 
-        var_dump($validarTipo->getResult());
 
         if($validarTipo->getResult()){
             $urlRedirect = URLADM . "cadastro-curso/index";
