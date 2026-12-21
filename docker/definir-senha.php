@@ -3,7 +3,7 @@
 /**
  * Troca a senha dos usuários direto no banco. Uso, na pasta do projeto:
  *
- *   docker compose exec app php docker/definir-senha.php MarcelaDosGatos
+ *   docker compose exec app php docker/definir-senha.php admin
  *   docker compose exec app php docker/definir-senha.php --todos
  *
  * Gera uma senha aleatória para cada usuário e mostra na tela uma única vez.

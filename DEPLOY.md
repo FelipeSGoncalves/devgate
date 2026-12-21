@@ -54,19 +54,22 @@ docker compose ps
 
 A primeira vez leva alguns minutos. No fim, `app` e `db` devem aparecer como `Up`. Os cursos e usuários de exemplo entram sozinhos.
 
-## 5. Trocar as senhas de exemplo
+## 5. Criar o admin e o estudante de teste
 
-As senhas do README são públicas. Este comando gera uma nova para cada usuário e mostra uma única vez, então anote:
+O banco vem com usuários de exemplo cujas senhas são públicas. Este comando apaga todos eles e cria só dois,
+`admin` e `estudante`. As senhas aparecem uma única vez, então anote:
 
 ```bash
-docker compose exec app php docker/definir-senha.php --todos
+docker compose exec app php docker/usuarios-iniciais.php
 ```
 
-Para trocar só uma: `docker compose exec app php docker/definir-senha.php MarcelaDosGatos`.
+Os cursos de exemplo continuam e passam para o `admin`. Contas criadas por outras pessoas não são alteradas.
+
+Para gerar outra senha depois: `docker compose exec app php docker/definir-senha.php admin`.
 
 ## 6. Entrar
 
-Abra o endereço do `APP_URL` e entre como `MarcelaDosGatos`, que é a administradora, com a senha do passo 5.
+Abra o endereço do `APP_URL` e entre com `admin` ou `estudante` e a senha do passo 5.
 
 ## Antes de abrir para a internet
 

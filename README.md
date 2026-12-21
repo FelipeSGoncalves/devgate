@@ -40,14 +40,7 @@ Projeto desenvolvido no curso Técnico em Informática do Instituto Federal do P
 
 ## Utilização
 
-*Para utilizar o projeto, é necessario ter conhecimento dos usuários pré-cadastrados no sistema. 
-Segue a lista de usuários cadastrados no sistema, assim como as suas funções no sistema:*
-
-<ul>
-    <li>Administrador -> Login: MarcelaDosGatos / Senha: 12345678A </li>
-    <li>Professor -> Login: Cantu / Senha: 12345678A </li>
-    <li>Aluno -> Login: Gabriel / Senha: 12345678A </li>
-</ul>
+Para instalar em um servidor com Docker, siga o [DEPLOY.md](DEPLOY.md). A instalação cria dois usuários, `admin` e `estudante`, com senhas geradas na hora.
 
 <br>
 
