@@ -24,6 +24,7 @@ if (isset($_SESSION['msg'])) {
     </div>
     <div class="gn-form">
         <form  action="" method="POST">
+            <?= \Core\Csrf::field() ?>
             <?php
             $idAula = "";
             if (isset($valueForm['idAula'])) {

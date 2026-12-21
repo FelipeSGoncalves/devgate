@@ -60,12 +60,14 @@ if (!empty($this->data['viewCurso'])) {
                 <h2 class="titulo-form">Deseja excluir este curso?</h2>
 
                 <div class="btns-curso-conf">
-                    <a href="<?= URLADM ?>delete-curso/index/<?= $idCurso ?> ">
-                        <div class="btn-aula-excluir" title="Excluir curso">
+                    <form method="POST" action="<?= URLADM ?>delete-curso/index/<?= $idCurso ?>">
+                        <?= \Core\Csrf::field() ?>
+                        <input type="hidden" name="idCurso" value="<?= $idCurso ?>">
+                        <button type="submit" class="btn-aula-excluir" title="Excluir curso" style="border: none; font: inherit; cursor: pointer;">
                             <span class="material-symbols-sharp"> delete_forever </span>
                             <p>Sim</p>
-                        </div>
-                    </a>
+                        </button>
+                    </form>
 
                     <div class="undo-conf close-btn2 " title="Voltar">
                         <span class="material-symbols-sharp"> undo </span>
@@ -88,6 +90,7 @@ if (!empty($this->data['viewCurso'])) {
 
                 <!-- Formulário de cadastro -->
                 <form method="POST" action="<?= URLADM ?>cadastro-aula/index/<?= $idCurso ?>">
+                    <?= \Core\Csrf::field() ?>
                     <div class="inputBox" for="name">
                         <p class="txt-title">Nome da Aula</p>
                         <input type="text" placeholder="" name="nomeAula" id="name" value="" required="required" />
@@ -134,9 +137,13 @@ if (!empty($this->data['viewCurso'])) {
                     </p>
 
                     <div class="btn-atv">
-                        <a title="Excluir aula" href="<?= URLADM ?>delete-aula/index/<?= $aula['idAula'] ?>">
-                            <span class="material-symbols-sharp"> delete </span>
-                        </a>
+                        <form method="POST" action="<?= URLADM ?>delete-aula/index/<?= $aula['idAula'] ?>" onclick="event.stopPropagation()" onsubmit="return confirm('Deseja excluir esta aula?')">
+                            <?= \Core\Csrf::field() ?>
+                            <input type="hidden" name="idAula" value="<?= $aula['idAula'] ?>">
+                            <button type="submit" title="Excluir aula" style="background: none; border: none; padding: 0; color: inherit; cursor: pointer;">
+                                <span class="material-symbols-sharp"> delete </span>
+                            </button>
+                        </form>
 
                     </div>
 

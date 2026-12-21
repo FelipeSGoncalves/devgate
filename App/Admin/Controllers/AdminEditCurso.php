@@ -2,6 +2,9 @@
 
 namespace Admin\Controllers;
 
+use Admin\Models\helper\AdminCursoPermission;
+use Core\Csrf;
+
 /**
  * Controller da página de edição do curso.
  */
@@ -29,6 +32,12 @@ class AdminEditCurso
         if ((!empty($id)) and (empty($this->dataForm['EditCurso']))) {
 
             $this->id = (int) $id;
+
+            if (!AdminCursoPermission::canManageCurso($this->id)) {
+                AdminCursoPermission::deny();
+                return;
+            }
+
             $viewCurso = new \Admin\Models\AdminEditCursos();
             $viewCurso->viewCurso($this->id);
 
@@ -55,6 +64,19 @@ class AdminEditCurso
     {
         if (!empty($this->dataForm['EditCurso'])) {
             unset($this->dataForm['EditCurso']);
+
+            if (!Csrf::check($this->dataForm)) {
+                AdminCursoPermission::deny("Erro: Requisição inválida. Recarregue a página e tente novamente.");
+                return;
+            }
+
+            if (!AdminCursoPermission::canManageCurso($this->dataForm['idCurso'] ?? null)) {
+                AdminCursoPermission::deny();
+                return;
+            }
+
+            // O responsável pelo curso não é alterado pela edição
+            unset($this->dataForm['idResponsavel']);
 
             $this->dataForm['imagem'] = $_FILES['imagem'] ? $_FILES['imagem'] : null;
 

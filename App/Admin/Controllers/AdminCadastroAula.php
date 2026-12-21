@@ -54,6 +54,16 @@ class AdminCadastroAula
         if (!empty($this->dataForm['CadastrarAula'])) {
             unset($this->dataForm['CadastrarAula']);
 
+            if (!\Core\Csrf::check($this->dataForm)) {
+                \Admin\Models\helper\AdminCursoPermission::deny("Erro: Requisição inválida. Recarregue a página e tente novamente.");
+                return;
+            }
+
+            if (!\Admin\Models\helper\AdminCursoPermission::canManageCurso($this->dataForm['idCurso'] ?? null)) {
+                \Admin\Models\helper\AdminCursoPermission::deny();
+                return;
+            }
+
             $this->id = $this->dataForm['idCurso'];
 
             $createAula = new \Admin\Models\AdminCadastroAula();

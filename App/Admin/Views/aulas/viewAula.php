@@ -46,9 +46,13 @@ if (isset($this->data['viewAula'])) {
                     </p>
 
                     <div class="btn-atv">
-                        <a title="Excluir atividade" href="<?= URLADM ?>delete-atividade/index/<?= $atividade['idAtividade'] ?>">
-                            <span class="material-symbols-sharp"> delete </span>
-                        </a>
+                        <form method="POST" action="<?= URLADM ?>delete-atividade/index/<?= $atividade['idAtividade'] ?>" onclick="event.stopPropagation()" onsubmit="return confirm('Deseja excluir esta atividade?')">
+                            <?= \Core\Csrf::field() ?>
+                            <input type="hidden" name="idAtividade" value="<?= $atividade['idAtividade'] ?>">
+                            <button type="submit" title="Excluir atividade" style="background: none; border: none; padding: 0; color: inherit; cursor: pointer;">
+                                <span class="material-symbols-sharp"> delete </span>
+                            </button>
+                        </form>
 
                     </div>
                 </div>
@@ -72,6 +76,7 @@ if (isset($this->data['viewAula'])) {
 
                     <div class="gn-form">
                         <form method="POST" action="<?= URLADM ?>edit-aula/index/<?= $aulaInfo['idAula'] ?>">
+                            <?= \Core\Csrf::field() ?>
 
                             <div class="inputBox" for="name">
                                 <p class="txt-title">Nome da Aula</p>
@@ -115,6 +120,7 @@ if (isset($this->data['viewAula'])) {
 
                         <!-- Formulário de criação de atividades -->
                         <form action="<?= URLADM ?>cadastro-atividade/index/<?= $aulaInfo['idAula'] ?>" method="POST" enctype="multipart/form-data">
+                            <?= \Core\Csrf::field() ?>
                             <?php
                             $nomeAtividade = "";
                             if (isset($valueForm['nomeAtividade'])) {

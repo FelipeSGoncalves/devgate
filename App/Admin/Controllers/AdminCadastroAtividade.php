@@ -51,6 +51,16 @@ class AdminCadastroAtividade
         if (!empty($this->dataForm['CadastrarAtividade'])) {
             unset($this->dataForm['CadastrarAtividade']);
 
+            if (!\Core\Csrf::check($this->dataForm)) {
+                \Admin\Models\helper\AdminCursoPermission::deny("Erro: Requisição inválida. Recarregue a página e tente novamente.");
+                return;
+            }
+
+            if (!\Admin\Models\helper\AdminCursoPermission::canManageAula($this->dataForm['idAula'] ?? null)) {
+                \Admin\Models\helper\AdminCursoPermission::deny();
+                return;
+            }
+
             if ($this->dataForm['tipoAtividade'] != 'videoAula') {
                 $this->dataForm['url'] = $_FILES['url'] ? $_FILES['url'] : $this->dataForm['url'];
             }

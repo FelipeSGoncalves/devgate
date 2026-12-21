@@ -77,7 +77,7 @@ class AdminDelete extends AdminConn
             $this->delete->execute();
             $this->result = "deletou.";
         } catch (PDOException $err) {
-            $this->result = "não deletou.";
+            $this->result = null;
         }
     }
 

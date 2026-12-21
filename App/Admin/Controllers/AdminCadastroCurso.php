@@ -26,6 +26,14 @@ class AdminCadastroCurso
         if (!empty($this->dataForm['Cadastrar'])) {
             unset($this->dataForm['Cadastrar']);
 
+            if (!\Core\Csrf::check($this->dataForm)) {
+                \Admin\Models\helper\AdminCursoPermission::deny("Erro: Requisição inválida. Recarregue a página e tente novamente.");
+                return;
+            }
+
+            // O responsável é sempre o usuário logado, nunca o valor vindo do formulário
+            $this->dataForm['idResponsavel'] = $_SESSION['user_idUsuario'];
+
             $this->dataForm['imagem'] = $_FILES['imagem'] ? $_FILES['imagem'] : null;
             $createCadastroCurso = new \Admin\Models\AdminCadastroCurso();
             $createCadastroCurso->create($this->dataForm);

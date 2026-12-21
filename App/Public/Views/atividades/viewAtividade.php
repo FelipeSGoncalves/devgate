@@ -9,7 +9,12 @@ echo "<h2> Detalhes da atividade " . $this->data['viewAtividade'][0]['nomeAtivid
 
 if(!empty($this->data['viewAtividade'])){
 
-    echo "<a href='" . URLADM . "delete-atividade/index/" . $this->data['viewAtividade'][0]['idAtividade'] . "'> Deletar </a><br><br>";
+    $idAtividadeDelete = (int) $this->data['viewAtividade'][0]['idAtividade'];
+    echo "<form method='POST' action='" . URLADM . "delete-atividade/index/{$idAtividadeDelete}' onsubmit=\"return confirm('Deseja excluir esta atividade?')\">"
+        . \Core\Csrf::field()
+        . "<input type='hidden' name='idAtividade' value='{$idAtividadeDelete}'>"
+        . "<button type='submit'>Deletar</button>"
+        . "</form><br>";
 }
 
 echo "<hr>";

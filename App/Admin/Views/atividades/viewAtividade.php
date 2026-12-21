@@ -58,6 +58,7 @@ if (isset($this->data['viewAtividade'])) {
 
                         <!-- Formulário de edição de atividades -->
                         <form action="<?= URLADM ?>edit-atividade/index/<?= $atividadeInfo['idAtividade'] ?>" method="POST" enctype="multipart/form-data">
+                            <?= \Core\Csrf::field() ?>
                             <div class="inputBox">
                                 <p class="txt-title">Nome da Atividade</p>
 

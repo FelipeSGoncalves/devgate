@@ -19,6 +19,7 @@ if (isset($_SESSION['msg'])) {
 
     <div class="cadastro-curso">
         <form method="POST" action="" autocomplete="off" enctype="multipart/form-data">
+            <?= \Core\Csrf::field() ?>
             <?php
             $idCurso = "";
             if (isset($valueForm['idCurso'])) {
@@ -128,8 +129,6 @@ if (isset($_SESSION['msg'])) {
                 </div>
             </label>
             <br>
-
-            <input type="hidden" name="idResponsavel" value="<?= $_SESSION['user_idUsuario'] ?>">
 
             <!-- submit button -->
             <div class="visualizar">

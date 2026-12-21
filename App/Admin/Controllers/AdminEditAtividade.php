@@ -26,6 +26,11 @@ class AdminEditAtividade
         if ((!empty($id)) and (empty($this->dataForm['EditAtividade']))) {
             $this->id = (int) $id;
 
+            if (!\Admin\Models\helper\AdminCursoPermission::canManageAula($this->id)) {
+                \Admin\Models\helper\AdminCursoPermission::deny();
+                return;
+            }
+
             $viewAula = new \Admin\Models\AdminEditAula();
             $viewAula->viewAula($this->id);
 
@@ -53,11 +58,23 @@ class AdminEditAtividade
         if (!empty($this->dataForm['EditAtividade'])) {
             unset($this->dataForm['EditAtividade']);
 
+            if (!\Core\Csrf::check($this->dataForm)) {
+                \Admin\Models\helper\AdminCursoPermission::deny("Erro: Requisição inválida. Recarregue a página e tente novamente.");
+                return;
+            }
+
+            // A atividade precisa ser de um curso do usuário, e a aula de destino também
+            if (
+                !\Admin\Models\helper\AdminCursoPermission::canManageAtividade($this->dataForm['idAtividade'] ?? null)
+                or !\Admin\Models\helper\AdminCursoPermission::canManageAula($this->dataForm['idAula'] ?? null)
+            ) {
+                \Admin\Models\helper\AdminCursoPermission::deny();
+                return;
+            }
+
             if ($this->dataForm['tipoAtividade'] != 'videoAula') {
                 $this->dataForm['url'] = $_FILES['url'] ? $_FILES['url'] : $this->dataForm['url'];
             }
-
-            var_dump($this->dataForm);
 
             $editAula = new \Admin\Models\AdminEditAtividade();
             $editAula->update($this->dataForm);
