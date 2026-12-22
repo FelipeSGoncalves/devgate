@@ -34,3 +34,48 @@ main.container-serverList {
 .line-email:hover {
     box-shadow: 0 0 0.8rem rgba(0, 0, 0, 0.3);
 }
+
+.form-email {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  cursor: default;
+}
+
+.form-email .title {
+  width: 100%;
+  font-size: 2.2rem;
+  color: #e0e0e0;
+}
+
+.form-email label {
+  flex: 1 1 40%;
+  font-size: 1.6rem;
+  color: #e0e0e0;
+}
+
+.form-email input,
+.form-email select {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  font-size: 1.6rem;
+  color: #e0e0e0;
+  background-color: #141b2d;
+  border: 1px solid #3e4396;
+  border-radius: 0.3rem;
+}
+
+.form-email button {
+  padding: 1rem 2rem;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #e0e0e0;
+  background-color: #3e4396;
+  border: none;
+  border-radius: 0.2rem;
+  cursor: pointer;
+}

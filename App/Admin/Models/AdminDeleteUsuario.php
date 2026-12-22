@@ -8,21 +8,13 @@ namespace Admin\Models;
 class AdminDeleteUsuario
 {
     /** @var bool $result Recebe o resultado da operação de delete*/
-    private bool $result = true;
+    private bool $result = false;
 
-    /** @var int|string|null $idUsuario Recebe o id do usuário que deve ser deletado no banco de dados*/
-    private int|string|null $idUsuario;
-
-    /** @var string|null $tipoUsuario Recebe o tipo do usuário*/
-    private string|null $tipoUsuario;
-
-    /** @var string|int|null $idEndereco Recebe o id do endereço do usuário*/
-    private string|null $idEndereco;
-
+    /** @var int $idUsuario Recebe o id do usuário que deve ser deletado no banco de dados*/
+    private int $idUsuario;
 
     /**
-     * Retorna a situação do cadastro para quem o instanciar.
-     * Caso execute com sucesso retorna true, caso de algum problema, retorna false
+     * Retorna true quando o usuário foi deletado, e false quando ocorreu algum problema.
      *
      * @return boolean
      */
@@ -32,114 +24,64 @@ class AdminDeleteUsuario
     }
 
     /**
-     * Deleta o usuário
+     * Deleta o usuário, suas matrículas e seu endereço.
+     * Administradores e responsáveis por cursos não são deletados. As verificações vêm antes
+     * de qualquer alteração, para não deixar o usuário deletado pela metade.
      *
-     * @param mixed $idUsuario ID do usuário que deve ser deletado
-     *
+     * @param int $idUsuario ID do usuário que deve ser deletado
      * @return void
-    */
-    public function deleteUsuario($idUsuario): void
+     */
+    public function deleteUsuario(int $idUsuario): void
     {
-        $this->idUsuario = (int) $idUsuario;
+        $this->idUsuario = $idUsuario;
 
-        $this->deleteRegister();
+        $read = new \Admin\Models\helper\crud\AdminRead();
+        $read->fullRead("SELECT tipoUsuario, endereco FROM usuario WHERE idUsuario =:idUsuario", "idUsuario={$this->idUsuario}");
+        $usuario = $read->getResult()[0] ?? null;
 
-        $this->verifyUserType();
-
-        if ($this->tipoUsuario == 'aluno') {
-            $this->deleteAluno();
-        } else if ($this->tipoUsuario == 'professor') {
-            $this->deleteProfessor();
-        } else {
-            $this->result = false;
+        if ($usuario === null) {
+            $this->error("Usuário não encontrado!");
+            return;
         }
-    }
 
-    /**
-     * Deletas os registros do usuario em cursos
-     *
-     * @return void
-     */
-    private function deleteRegister()
-    {
-        $deleteRegister = new \Admin\Models\helper\crud\AdminDelete();
-        $deleteRegister->fullDelete("DELETE FROM usuario_has_curso WHERE usuario_idUsuario = {$this->idUsuario}");
-    }
-
-    /**
-     * Método responsável por verificar o tipo do usuário
-     *
-     * @return void
-     */
-    private function verifyUserType(): void
-    {
-        $getType = new \Admin\Models\helper\crud\AdminRead();
-        $getType->fullRead("SELECT tipoUsuario FROM usuario WHERE idUsuario =:idUsuario", "idUsuario={$this->idUsuario}");
-        $this->tipoUsuario = $getType->getResult()[0]['tipoUsuario'];
-    }
-
-    /**
-     * Função responsável por verificar o tipo do usuário
-     *
-     * @return void
-     */
-    private function deleteAluno(): void
-    {
-        $deleteAluno = new \Admin\Models\helper\crud\AdminDelete();
-        $deleteAluno->executeDelete("usuario", $this->idUsuario);
-
-        $this->result = $deleteAluno->getResult();
-    }
-
-    /**
-     * Função responsável por deletar o usuario do tipo professor
-     *
-     * @return void
-     */
-    private function deleteProfessor(): void
-    {
-        if ($this->deleteEndereco()) {
-            echo "deletar professor";
-            $deleteProfessor = new \Admin\Models\helper\crud\AdminDelete();
-            $deleteProfessor->executeDelete("usuario", $this->idUsuario);
-
-        } else {
-            $_SESSION['msg'] = "<p style='color: red;'> Ocorreu um erro ao deletar o endereço do usuario!</p>";
-            $this->result = false;
+        if ($usuario['tipoUsuario'] == 'administrador') {
+            $this->error("Um administrador não pode ser deletado!");
+            return;
         }
+
+        $cursos = new \Admin\Models\helper\crud\AdminRead();
+        $cursos->fullRead("SELECT idCurso FROM curso WHERE idResponsavel =:idUsuario", "idUsuario={$this->idUsuario}");
+
+        if (!empty($cursos->getResult())) {
+            $this->error("Este usuário é responsável por cursos. Exclua os cursos dele antes de deletá-lo.");
+            return;
+        }
+
+        $delete = new \Admin\Models\helper\crud\AdminDelete();
+        $delete->fullDelete("DELETE FROM usuario_has_curso WHERE usuario_idUsuario = {$this->idUsuario}");
+        $delete->executeDelete("usuario", (string) $this->idUsuario);
+
+        if (!$delete->getResult()) {
+            $this->error("Usuário não deletado!");
+            return;
+        }
+
+        // O usuário aponta para o endereço, por isso o endereço é deletado por último
+        if ($usuario['endereco'] !== null) {
+            $delete->executeDelete("endereco", (string) $usuario['endereco']);
+        }
+
+        $_SESSION['msg_redirect'] = "<p style='color: green'>Usuário deletado com sucesso!</p>";
+        $this->result = true;
     }
 
     /**
-     * Função responsável em deletar o endereçõ do usuario, quando existir.
-     * 
-     * Verifica o id do endereço ligado ao usuario em questão, e em seguida deleta a ligação entre as duas tabelas.
-     * Após isso deleta o endereço.
+     * @param string $msg
+     * @return void
      */
-    private function deleteEndereco()
+    private function error(string $msg): void
     {
-        $getEndereco = new \Admin\Models\helper\crud\AdminRead();
-        $getEndereco->fullRead("SELECT endereco FROM usuario WHERE idUsuario =:idUsuario", "idUsuario={$this->idUsuario}");
-        $this->idEndereco = $getEndereco->getResult()[0]['endereco'];
-
-        $user_data = array(
-            'endereco' => null
-        );
-
-        $updateUser = new \Admin\Models\helper\crud\AdminUpdate();
-        $updateUser->executeUpdate("usuario", $user_data, "WHERE idUsuario =:idUsuario", "idUsuario={$this->idUsuario}");
-
-        if ($updateUser->getResult()) {
-            $deleteEndereco = new \Admin\Models\helper\crud\AdminDelete();
-            $deleteEndereco->executeDelete("endereco", $this->idEndereco);
-
-            if ($deleteEndereco->getResult()) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            echo "Ocorreu um erro ao deletar o endereco";
-            return false;
-        }
+        $_SESSION['msg_redirect'] = "<p style='color: red'>Erro: {$msg}</p>";
+        $this->result = false;
     }
 }

@@ -2,72 +2,82 @@
 
 namespace Admin\Controllers;
 
+use Core\Csrf;
+
+/**
+ * Controller responsável em aceitar ou recusar o pedido de um aluno para virar professor.
+ * Aceita apenas POST com token CSRF válido. O acesso só de administradores é verificado em Core\CarregarPg.
+ */
 class AdminUpgradeUsuario
 {
-    /** @var int|string|null $data Recebe o id do registro.*/
-    private int|string|null $id;
-
     /**
-     * Instancia a classe responsável em carregar a View.
-     * E envia os dados para a View.
-     * 
+     * Aceita a solicitação: o aluno vira professor.
+     *
      * @return void
      */
-    public function index(int|string|null $id = null): void
+    public function index(): void
     {
-        $upgrade = array(
-            'tipoUsuario' => 'professor',
-            'adms_user_sits' => 1
+        $this->responder(
+            ['tipoUsuario' => 'professor', 'adms_user_sits' => 1],
+            "Solicitação aceita. O usuário agora é professor."
         );
-
-
-        $aceitarSolicitacao = new \Admin\Models\helper\crud\AdminUpdate();
-        $aceitarSolicitacao->executeUpdate("usuario", $upgrade, "WHERE idUsuario=:id", "id={$id}");
-
-        $urlRedirect = URLADM . "list-solicitacoes";
-        header("Location: $urlRedirect");
     }
 
-    public function recusar(int|string|null $id = null): void
+    /**
+     * Recusa a solicitação: o usuário continua aluno e volta à situação ativa.
+     *
+     * @return void
+     */
+    public function recusar(): void
     {
-        $upgrade = array(
-            'adms_user_sits' => 1
-        );
-        $recusarSolicitacao = new \Admin\Models\helper\crud\AdminUpdate();
-        $recusarSolicitacao->executeUpdate("usuario", $upgrade, "WHERE idUsuario=:id", "id={$id}");
-
-        $urlRedirect = URLADM . "list-solicitacoes/";
-        header("Location: $urlRedirect");
+        $this->responder(['adms_user_sits' => 1], "Solicitação recusada.");
     }
 
+    /**
+     * Grava a resposta no usuário, apenas se ele tiver uma solicitação pendente (situação 4).
+     *
+     * @param array $dados Campos do usuário que devem ser alterados
+     * @param string $msg Mensagem de sucesso
+     * @return void
+     */
+    private function responder(array $dados, string $msg): void
+    {
+        $dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
 
-    // /**
-    //  * Recebe os dados da VIEW, através de um formulário.
-    //  * Instancia a MODEL responsável na edição do curso.
-    //  * 
-    //  * @return void
-    //  */
-    // private function editAula(): void
-    // {
-    //     if (!empty($this->dataForm['EditAula'])) {
-    //         unset($this->dataForm['EditAula']);
+        if (!Csrf::check($dataForm)) {
+            $this->redirect("red", "Erro: Requisição inválida. Recarregue a página e tente novamente.");
+            return;
+        }
 
-    //         echo "Daniel";
+        $id = (int) ($dataForm['idUsuario'] ?? 0);
 
-    //         $editAula = new \Admin\Models\AdminEditAula();
-    //         $editAula->update($this->dataForm);
+        $read = new \Admin\Models\helper\crud\AdminRead();
+        $read->fullRead("SELECT idUsuario FROM usuario WHERE idUsuario =:idUsuario AND adms_user_sits =:sit", "idUsuario={$id}&sit=4");
 
-    //         if ($editAula->getResult()) {
-    //             $urlRedirect = URLADM . "view-aula/index/" . $this->dataForm['idAula'];
-    //             header("Location: $urlRedirect");
-    //         } else {
-    //             $this->data['form'] = $this->dataForm;
-    //             $this->loadView();
-    //         }
-    //     } else {
-    //         $_SESSION['msg'] = "<p style='color: red'>Erro: Curso não encontrado!</p>";
-    //         $urlRedirect = URLADM . "list-cursos/index";
-    //         header("Location: $urlRedirect");
-    //     }
-    // }
+        if (empty($read->getResult())) {
+            $this->redirect("red", "Erro: Este usuário não tem solicitação pendente.");
+            return;
+        }
+
+        $update = new \Admin\Models\helper\crud\AdminUpdate();
+        $update->executeUpdate("usuario", $dados, "WHERE idUsuario=:id", "id={$id}");
+
+        if ($update->getResult()) {
+            $this->redirect("green", $msg);
+        } else {
+            $this->redirect("red", "Erro: Não foi possível responder à solicitação.");
+        }
+    }
+
+    /**
+     * @param string $cor
+     * @param string $msg
+     * @return void
+     */
+    private function redirect(string $cor, string $msg): void
+    {
+        $_SESSION['msg_redirect'] = "<p style='color: {$cor}'>{$msg}</p>";
+        $urlRedirect = URLADM . "list-solicitacoes/index";
+        header("Location: $urlRedirect");
+    }
 }

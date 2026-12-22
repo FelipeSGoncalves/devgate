@@ -37,7 +37,8 @@ class AdminListSolicitacoes
         if($this->resultBd){
             $this->result = true;
         }else{
-            $_SESSION['msg'] = "<p style='color: red;'>Nenhum registro encontrado!</p>";
+            // Não substitui a mensagem de uma solicitação que acabou de ser respondida
+            $_SESSION['msg'] ??= "<p style='color: red;'>Nenhum registro encontrado!</p>";
             $this->result = false;
         }
     }

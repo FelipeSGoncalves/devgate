@@ -2,6 +2,11 @@
 
 namespace Admin\Controllers;
 
+use Core\Csrf;
+
+/**
+ * Controller da página de configuração dos e-mails enviados pelo site.
+ */
 class AdminEditEmailInfo
 {
     /** @var array|string|null $data Recebe os dados que devem ser enviados para a VIEW.*/
@@ -9,9 +14,6 @@ class AdminEditEmailInfo
 
     /** @var array|null $dataForm Recebe os dados do formulário.*/
     private array|null $dataForm;
-
-    /** @var int|string|null $data Recebe o id do registro.*/
-    private int|string|null $id;
 
     /**
      * Instancia a classe responsável em carregar a View.
@@ -23,49 +25,38 @@ class AdminEditEmailInfo
     {
         $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
 
-        if ((empty($this->dataForm['EditEmail']))) {
-            
-            $viewEmailInfo = new \Admin\Models\AdminEditEmailInfo();
-            $viewEmailInfo->viewEmailInfo();
-
-            if ($viewEmailInfo->getResult()) {
-                $this->data['form'] = $viewEmailInfo->getResultBd();
-                $this->loadView();
-            } else {
-                $urlRedirect = URLADM . "erro/index";
-                header("Location: $urlRedirect");
-            }
-        } else {
+        if (!empty($this->dataForm['EditEmail'])) {
             $this->editEmailInfo();
+            return;
         }
-    }
 
+        $this->loadView();
+    }
 
     /**
      * Recebe os dados da VIEW, através de um formulário.
-     * Instancia a MODEL responsável na edição do curso.
+     * Instancia a MODEL responsável na edição do e-mail.
      * 
      * @return void
      */
     private function editEmailInfo(): void
     {
-        if (!empty($this->dataForm['EditEmail'])) {
-            unset($this->dataForm['EditEmail']);
+        if (!Csrf::check($this->dataForm)) {
+            $_SESSION['msg'] = "<p style='color: red'>Erro: Requisição inválida. Recarregue a página e tente novamente.</p>";
+            $this->loadView();
+            return;
+        }
 
-            $editEmail = new \Admin\Models\AdminEditCursos();
-            $editEmail->update($this->dataForm);
+        $editEmail = new \Admin\Models\AdminEditEmailInfo();
+        $editEmail->updateEmail($this->dataForm);
 
-            if ($editEmail->getResult()) {
-                $urlRedirect = URLADM . "view-curso/index/" . $this->dataForm['idCurso'];
-                header("Location: $urlRedirect");
-            } else {
-                $this->data['form'] = $this->dataForm;
-                $this->loadView();
-            }
-        } else {
-            $_SESSION['msg'] = "<p style='color: red'>Erro: Curso não encontrado!</p>";
-            $urlRedirect = URLADM . "erro/index";
+        if ($editEmail->getResult()) {
+            $urlRedirect = URLADM . "edit-email-info/index";
             header("Location: $urlRedirect");
+        } else {
+            // Mantém na tela o que foi digitado
+            $this->data['form'] = $this->dataForm;
+            $this->loadView();
         }
     }
 
@@ -77,6 +68,12 @@ class AdminEditEmailInfo
      */
     private function loadView(): void
     {
+        $viewEmailInfo = new \Admin\Models\AdminEditEmailInfo();
+        $viewEmailInfo->viewEmailInfo();
+
+        $this->data['listEmails'] = $viewEmailInfo->getResultBd() ?? [];
+        $this->data['smtpEnv'] = \Admin\Models\AdminEditEmailInfo::smtpEnv();
+
         $loadView = new \Core\ConfigViewAdm("Views/email/editEmailInfo", $this->data);
         $loadView->loadView();
     }

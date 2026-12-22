@@ -54,7 +54,7 @@ class ViewCurso
         $viewCurso->viewCurso($this->idCurso);
 
         header('Content-Type: application/json');
-        echo json_encode($viewCurso->getResultBd());
+        echo json_encode(sanitize_rows($viewCurso->getResultBd(), ['descricao', 'objetivos', 'requisitos']));
         exit;
     }
 

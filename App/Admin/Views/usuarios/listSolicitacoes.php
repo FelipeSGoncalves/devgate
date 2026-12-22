@@ -58,7 +58,7 @@
                     <p><?php if ($usuario['adms_user_sits']) echo 'Aguardando upgrade' ?></p>
                 </div>
 
-                <div class="visualizar" onclick='viewSolicitacao(<?= e(json_encode(array_intersect_key($usuario, array_flip(['nomeCompleto', 'nomeUsuario', 'cpf', 'telefone', 'nomeLogradouro', 'numero', 'bairro', 'cep', 'cidade', 'pais', 'email'])))) ?>)'>
+                <div class="visualizar" onclick='viewSolicitacao(<?= e(json_encode(array_intersect_key($usuario, array_flip(['idUsuario', 'nomeCompleto', 'nomeUsuario', 'cpf', 'telefone', 'nomeLogradouro', 'numero', 'bairro', 'cep', 'cidade', 'pais', 'email'])))) ?>)'>
                     <span class="btn">Visualizar</span>
                 </div>
             </div>
@@ -101,16 +101,20 @@
                 </div>
                 <div class="btns-curso-conf">
 
-                    <a title="Confirmar upgrade" href="<?= URLADM ?>upgrade-usuario/index/<?= e($usuario['idUsuario']) ?>">
-                        <div class="undo-conf">
+                    <form method="POST" action="<?= URLADM ?>upgrade-usuario/index">
+                        <?= \Core\Csrf::field() ?>
+                        <input type="hidden" name="idUsuario" class="solicitacao-id">
+                        <button type="submit" class="undo-conf" title="Confirmar upgrade" style="border: none; font: inherit; cursor: pointer;">
                             <span class="material-symbols-outlined">done</span>
-                        </div>
-                    </a>
-                    <a title="Negar upgrade" href="<?= URLADM ?>upgrade-usuario/recusar/<?= e($usuario['idUsuario']) ?>">
-                        <div class="btn-aula-excluir">
+                        </button>
+                    </form>
+                    <form method="POST" action="<?= URLADM ?>upgrade-usuario/recusar">
+                        <?= \Core\Csrf::field() ?>
+                        <input type="hidden" name="idUsuario" class="solicitacao-id">
+                        <button type="submit" class="btn-aula-excluir" title="Negar upgrade" style="border: none; font: inherit; cursor: pointer;">
                             <span class="material-symbols-outlined">close</span>
-                        </div>
-                    </a>
+                        </button>
+                    </form>
                 </div>
 
 

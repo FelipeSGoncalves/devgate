@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   console.log(inputUrl.value)
   console.log(instruction)
-  label.innerHTML = inputUrl.value
+  label.textContent = inputUrl.value
 
   // Adiciona um ouvinte de eventos "change" ao tipo de atividade
   tipoAtividade.addEventListener('change', function () {

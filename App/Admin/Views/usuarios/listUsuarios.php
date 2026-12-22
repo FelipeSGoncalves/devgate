@@ -94,7 +94,11 @@
 
 
                 <div class="visualizar">
-                    <a href="<?= URLADM ?>delete-usuario/index/<?= e($usuario['idUsuario']) ?>" class="btn">Deletar</a>
+                    <form method="POST" action="<?= URLADM ?>delete-usuario/index" onsubmit="return confirm('Deseja deletar este usuário? Essa ação não pode ser desfeita.')">
+                        <?= \Core\Csrf::field() ?>
+                        <input type="hidden" name="idUsuario" value="<?= e($usuario['idUsuario']) ?>">
+                        <button type="submit" class="btn">Deletar</button>
+                    </form>
                 </div>
             </div>
         <?php endforeach; ?>

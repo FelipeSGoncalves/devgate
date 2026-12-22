@@ -47,7 +47,7 @@ class ViewAula
         $viewCurso->view($this->idAula, "aula", "curso");
 
         header('Content-Type: application/json');
-        echo json_encode($viewCurso->getResultBd());
+        echo json_encode(sanitize_rows($viewCurso->getResultBd(), ['descricao']));
         exit;
     }
 
