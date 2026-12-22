@@ -149,7 +149,7 @@ class CarregarPg
 
         if ($_SESSION['user_tipoUsuario'] != 'aluno') {
             if (in_array($this->urlController, $this->listPgAdmin)) {
-                unset($_SESSION['msg']);
+                $this->msgRedirect();
                 $this->classLoad = "Admin\\Controllers\\" . $this->urlController;
             } else {
                 $this->pgAdminPrivate();
@@ -161,13 +161,29 @@ class CarregarPg
         }
     }
 
+    /**
+     * Descarta mensagens antigas de outras páginas, mas mantém a que uma página administrativa
+     * gravou em msg_redirect para ser exibida depois do redirecionamento.
+     *
+     * @return void
+     */
+    private function msgRedirect(): void
+    {
+        unset($_SESSION['msg']);
+
+        if (isset($_SESSION['msg_redirect'])) {
+            $_SESSION['msg'] = $_SESSION['msg_redirect'];
+            unset($_SESSION['msg_redirect']);
+        }
+    }
+
     private function pgAdminPrivate(): void
     {
         $this->lisgPgAdminPrivate = ["AdminListUsuarios", "AdminViewUsuario", "AdminDeleteUsuario", "AdminEditEmailInfo", "AdminListSolicitacoes", "AdminUpgradeUsuario"];
 
         if ($_SESSION['user_tipoUsuario'] == 'administrador') {
             if (in_array($this->urlController, $this->lisgPgAdminPrivate)) {
-                unset($_SESSION['msg']);
+                $this->msgRedirect();
                 $this->classLoad = "Admin\\Controllers\\" . $this->urlController;                
             } else {
                 $_SESSION['msg'] = "<p style='color: red'>Erro: Página não encontrada</p>";

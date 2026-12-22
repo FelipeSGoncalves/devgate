@@ -18,6 +18,7 @@ class ListAulas
      */
     public function index(string|int|null $id): void
     {
+        $id = (int) $id;
         $this->data['viewCurso'] = $id;
 
         $listCursos = new \Public\Models\PublicListAulas();
@@ -30,7 +31,7 @@ class ListAulas
         }
 
         $aulasAssistidas = new \Public\Models\PublicAulaAssistida();
-        $this->data['aulasAssistidas'] = $aulasAssistidas->getAulasAssistidas();
+        $this->data['aulasAssistidas'] = $aulasAssistidas->getAulasAssistidas($id);
 
         $this->loadView();
     }

@@ -2,23 +2,29 @@
 
 namespace Admin\Controllers;
 
+use Core\Csrf;
+
 /**
- * Controller responsavel em instanciar o método DELETE, para excluir o usuario em questão
+ * Controller responsavel em instanciar o método DELETE, para excluir o usuario em questão.
+ * Aceita apenas POST com token CSRF válido. O acesso só de administradores é verificado em Core\CarregarPg.
  */
 class AdminDeleteUsuario
 {
-    public function index(string|int|null $idUsuario): void
+    /**
+     * @return void
+     */
+    public function index(): void
     {
-        $deleteUser = new \Admin\Models\AdminDeleteUsuario();
-        $deleteUser->deleteUsuario($idUsuario);
+        $dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
 
-        if ($deleteUser->getResult()) {
-            $urlRedirect = URLADM . "list-usuarios/index";
-            header("Location: $urlRedirect");
+        if (!Csrf::check($dataForm)) {
+            $_SESSION['msg_redirect'] = "<p style='color: red'>Erro: Requisição inválida. Recarregue a página e tente novamente.</p>";
         } else {
-            $_SESSION['msg'] = "<p style='color: red'>Erro: Usuarie não deletade!</p>";
-            $urlRedirect = URLADM . "list-usuarios/index";
-            header("Location: $urlRedirect");
+            $deleteUser = new \Admin\Models\AdminDeleteUsuario();
+            $deleteUser->deleteUsuario((int) ($dataForm['idUsuario'] ?? 0));
         }
+
+        $urlRedirect = URLADM . "list-usuarios/index";
+        header("Location: $urlRedirect");
     }
 }

@@ -45,7 +45,11 @@ $user = $this->data['viewUser'][0] ?? null;
                 <td class='td-sideways options'>
                     <a href='<?= URLADM ?>list-users/index'> Listar | </a>
                     <a href='<?= URLADM ?>edit-users/index/<?= e($user['idUsuario']) ?>'> Editar | </a>
-                    <a href='<?= URLADM ?>delete-usuario/index/<?= e($user['idUsuario']) ?>'> Deletar </a>
+                    <form method="POST" action="<?= URLADM ?>delete-usuario/index" onsubmit="return confirm('Deseja deletar este usuário? Essa ação não pode ser desfeita.')">
+                        <?= \Core\Csrf::field() ?>
+                        <input type="hidden" name="idUsuario" value="<?= e($user['idUsuario']) ?>">
+                        <button type="submit">Deletar</button>
+                    </form>
                 </td>
             </tr>
         </table>
@@ -94,7 +98,6 @@ $user = $this->data['viewUser'][0] ?? null;
 
             <a href='<?= URLADM ?>list-users/index'> Listar </a><br>
             <a href='<?= URLADM ?>edit-users/index/<?= e($user['idUsuario']) ?>'> Editar </a><br>
-            <a href='<?= URLADM ?>delete-usuario/index/<?= e($user['idUsuario']) ?>'> Deletar </a><br><br>
         </table>
         <?php endif; ?>
 

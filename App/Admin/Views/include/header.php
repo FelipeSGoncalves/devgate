@@ -37,7 +37,6 @@ if (!defined('D3V3G4T3')) {
     <script>const BASE_URL = <?= json_encode(URL, JSON_HEX_TAG) ?>;</script>
     <script type="text/javascript" src="<?= URLSRC ?>assets/js/Admin/menu.js" defer></script>
 
-    <script type="text/javascript" src="<?= URLSRC ?>assets/js/Admin/edit-emailServer.js" defer></script>
     <script type="text/javascript" src="<?= URLSRC ?>assets/js/Admin/solicitacoes-modal.js" defer></script>
 
     <script type="text/javascript" src="<?= URLSRC ?>assets/js/Admin/cursos-handler.js"></script>

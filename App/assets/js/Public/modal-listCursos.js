@@ -25,17 +25,16 @@ curso.forEach(curso => {
       .then(data => {
         // update modal content
 
-        console.log(data);
-
         const imgCurso = document.getElementById('img-curso');
-        imgCurso.src = BASE_URL + "App/assets/data/cursos/" + data[0].idCurso + "/" + data[0].imagem;
+        imgCurso.src = BASE_URL + "App/assets/data/cursos/" + data[0].idCurso + "/" + encodeURIComponent(data[0].imagem);
 
         const nomeCurso = document.getElementById('modal-nomeCurso');
-        nomeCurso.innerHTML = data[0].nomeCurso;
+        nomeCurso.textContent = data[0].nomeCurso;
 
         const subtituloCurso = document.getElementById('modal-subtituloCurso');
-        subtituloCurso.innerHTML = data[0].subtituloCurso;
+        subtituloCurso.textContent = data[0].subtituloCurso;
 
+        // Texto rico (com formatação): o servidor já devolve limpo por sanitize_html()
         const descricao = document.getElementById('modal-descricao');
         descricao.innerHTML = data[0].descricao;
        

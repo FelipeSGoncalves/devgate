@@ -52,6 +52,7 @@ function updateContent(data) {
   const descAula = document.querySelector('.desc-aula')
 
   tituloAula.textContent = data[0].nomeAula
+  // Texto rico (com formatação): o servidor já devolve limpo por sanitize_html()
   descAula.innerHTML = data[0].descricao
 }
 
@@ -64,42 +65,41 @@ function getAtividades(idAula) {
     })
 }
 
+// cria um elemento com texto puro, sem interpretar HTML vindo do banco
+function criarElemento(tag, texto, classe) {
+  const elemento = document.createElement(tag)
+  elemento.textContent = texto ?? ''
+  if (classe) {
+    elemento.className = classe
+  }
+  return elemento
+}
+
 // atualiza as atividades no HTML
 function updateContentAtiv(data) {
-  const atividades = data
   const atividadesContainer = document.querySelector('.atividades-container')
-  const atividadeDiv = document.createElement('div')
 
   atividadesContainer.innerHTML = ''
 
-  atividades.forEach(atividade => {
+  data.forEach(atividade => {
+    const ehVideo = atividade.tipoAtividade === 'videoAula'
+
     // Create a new div for each activity
     const atividadeDiv = document.createElement('div')
-    atividadeDiv.classList.add('atividade', 'btn-atividade')
-    atividadeDiv.classList.add('atividade')
+    atividadeDiv.classList.add('atividade', 'btn-atividade', ehVideo ? 'btn-atividade-video' : 'btn-atividade-pdf')
     atividadeDiv.setAttribute('id', atividade.idAtividade)
 
     atividadeDiv.addEventListener('click', function () {
       showModalAtividade(atividade)
     })
 
-    if (atividade.tipoAtividade === 'videoAula') {
-      atividadeDiv.innerHTML = `<span class="material-symbols-sharp"> play_circle </span>
-            <div class="atv-text-wrap">
-            <h4>${atividade.nomeAtividade}</h4>
-            <p>${atividade.descricao}</p> 
-            </div>
-            `
-      atividadeDiv.classList.add('btn-atividade-video')
-    } else {
-      atividadeDiv.innerHTML = `<span class="material-symbols-sharp"> picture_as_pdf </span>
-            <div class="atv-text-wrap">
-            <h4>${atividade.nomeAtividade}</h4>
-            <p>${atividade.descricao}</p>
-            </div>
-            `
-      atividadeDiv.classList.add('btn-atividade-pdf')
-    }
+    const texto = criarElemento('div', '', 'atv-text-wrap')
+    texto.append(criarElemento('h4', atividade.nomeAtividade), criarElemento('p', atividade.descricao))
+
+    atividadeDiv.append(
+      criarElemento('span', ehVideo ? ' play_circle ' : ' picture_as_pdf ', 'material-symbols-sharp'),
+      texto
+    )
 
     // Add the div to the container
     atividadesContainer.appendChild(atividadeDiv)
@@ -114,22 +114,31 @@ function showModalAtividade(atividade) {
 
   // preencher o conteúdo da modal com os dados da atividade
   const modalTxt = document.querySelector('.modal-txt')
-  modalTxt.innerHTML = `<p class="desc-atv">${atividade.descricao}</p><h4 class="titulo-atv">${atividade.nomeAtividade}</h4>`
+  modalTxt.replaceChildren(
+    criarElemento('p', atividade.descricao, 'desc-atv'),
+    criarElemento('h4', atividade.nomeAtividade, 'titulo-atv')
+  )
 
   // adicionar o link ou iframe para a url, dependendo do tipo de atividade
   if (atividade.tipoAtividade === 'videoAula') {
-    modalTxt.innerHTML += `<blockquote class="embedly-card" ><h4>
-                                <a href="${atividade.url}"></a>
-                                </h4></blockquote>`
-  } else {
-    // modalTxt.innerHTML += `<embed src="${url_files + atividade.idAtividade + '/' + atividade.url}" type="application/pdf" frameBorder="0" scrolling="auto" height="80%" width="80%"></embed>`;
+    // só aceita links http(s), para barrar "javascript:"
+    if (/^https?:\/\//i.test(atividade.url)) {
+      const link = document.createElement('a')
+      link.href = atividade.url
 
-    modalTxt.innerHTML +=
-      '<object data="' +
-      url_files +
-      atividade.idAtividade +
-      '/' +
-      atividade.url +
-      '" type="application/pdf" width="800px" height="600px"></object>'
+      const titulo = document.createElement('h4')
+      titulo.appendChild(link)
+
+      const card = criarElemento('blockquote', '', 'embedly-card')
+      card.appendChild(titulo)
+      modalTxt.appendChild(card)
+    }
+  } else {
+    const arquivo = document.createElement('object')
+    arquivo.type = 'application/pdf'
+    arquivo.width = '800px'
+    arquivo.height = '600px'
+    arquivo.data = url_files + atividade.idAtividade + '/' + encodeURIComponent(atividade.url)
+    modalTxt.appendChild(arquivo)
   }
 }

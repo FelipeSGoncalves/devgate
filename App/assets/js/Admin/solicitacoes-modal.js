@@ -8,7 +8,10 @@ function viewSolicitacao(usuario) {
 }
 
 function updateModalContent(usuario) {
-  console.log(usuario)
+  // Os botões de confirmar e negar respondem à solicitação que está aberta
+  document.querySelectorAll('.solicitacao-id').forEach(input => {
+    input.value = usuario.idUsuario
+  })
 
   const nomeCompleto = document.querySelector('#nomeCompleto')
   nomeCompleto.textContent = usuario.nomeCompleto

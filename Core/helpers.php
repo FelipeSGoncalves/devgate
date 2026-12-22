@@ -139,6 +139,27 @@ if (!function_exists('sanitize_html')) {
     }
 }
 
+if (!function_exists('sanitize_rows')) {
+    /**
+     * Aplica sanitize_html() aos campos de texto rico de registros do banco,
+     * para respostas JSON que o JavaScript coloca na página com innerHTML.
+     *
+     * @param array|null $rows Registros do banco
+     * @param array $fields Campos de texto rico
+     * @return array
+     */
+    function sanitize_rows(?array $rows, array $fields): array
+    {
+        foreach ($rows ?? [] as $i => $row) {
+            foreach ($fields as $field) {
+                $rows[$i][$field] = sanitize_html($row[$field] ?? null);
+            }
+        }
+
+        return $rows ?? [];
+    }
+}
+
 if (!function_exists('safe_url')) {
     /**
      * Escapa uma URL para uso em href/src, bloqueando esquemas perigosos
