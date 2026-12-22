@@ -4,6 +4,7 @@
 .env.*
 DATABASE
 README.md
+docs
 DEPLOY.md
 Dockerfile
 docker-compose.yml
